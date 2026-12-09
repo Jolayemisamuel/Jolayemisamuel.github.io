@@ -39,11 +39,11 @@
       </a>
 
       <nav class="nav-links" aria-label="Primary">
+        <a href="#killchain" data-section="killchain">Attack Chains</a>
         <a href="#inspector" data-section="inspector">Code Audit</a>
         <a href="#lab" data-section="lab">AppSec Lab</a>
         <a href="#projects" data-section="projects">Dossiers</a>
         <a href="#playbooks" data-section="playbooks">Playbooks</a>
-        <a href="#journey" data-section="journey">Journey</a>
         <a href="#contact" data-section="contact">Contact</a>
       </nav>
 
@@ -173,11 +173,48 @@
   </section>
 
   <main class="container">
-    <!-- Section 01: Interactive Break -> Fix Code Audit -->
+    <!-- Section 01: Multi-Surface Attack Chain Simulator -->
+    <section id="killchain" class="section reveal">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">01 // ATTACK CHAIN → DEFENSE STORY</span>
+          <h2>How Systems Fall — And How I Break the Chain</h2>
+        </div>
+        <p class="sec-sub">Select an attack surface to trace how an attacker chains findings into takeover, then enable my AppSec controls individually or all at once to block every stage.</p>
+      </div>
+
+      <div class="kc-shell">
+        <div class="kc-toolbar">
+          <div class="kc-surfaces" role="tablist" aria-label="Attack surfaces">
+            <button class="kc-surface active" data-surface="api" type="button" role="tab">Web &amp; REST APIs</button>
+            <button class="kc-surface" data-surface="auth" type="button" role="tab">Auth &amp; JWT</button>
+            <button class="kc-surface" data-surface="cicd" type="button" role="tab">CI/CD Supply Chain</button>
+            <button class="kc-surface" data-surface="cloud" type="button" role="tab">Containers &amp; Cloud</button>
+          </div>
+
+          <div class="kc-global-toggle">
+            <button type="button" class="kc-mode-btn active red" id="kc-all-attack">Attacker View</button>
+            <button type="button" class="kc-mode-btn blue" id="kc-all-defend">Enable All Defenses</button>
+          </div>
+        </div>
+
+        <div class="kc-status-bar" id="kc-status-bar">
+          <div class="kc-status-left">
+            <span class="kc-status-dot red" id="kc-status-dot"></span>
+            <strong id="kc-status-text">4 / 4 STAGES EXPLOITABLE — FULL SYSTEM TAKEOVER PATH OPEN</strong>
+          </div>
+          <span class="kc-surface-target" id="kc-surface-target">SURFACE: MULTI-TENANT WEB / ERP API</span>
+        </div>
+
+        <div class="kc-stages" id="kc-stages"></div>
+      </div>
+    </section>
+
+    <!-- Section 02: Interactive Break -> Fix Code Audit -->
     <section id="inspector" class="section reveal">
       <div class="sec-head">
         <div>
-          <span class="eyebrow">01 // LIVE CODE AUDIT</span>
+          <span class="eyebrow">02 // LIVE CODE AUDIT</span>
           <h2>How I Read &amp; Harden Code</h2>
         </div>
         <p class="sec-sub">Toggle between vulnerable and hardened implementations to see how I eliminate entire vulnerability classes.</p>

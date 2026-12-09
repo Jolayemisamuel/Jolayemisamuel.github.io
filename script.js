@@ -737,7 +737,8 @@ const cmdList = document.getElementById("cmd-list");
 
 const actions = [
   { label: "Run Live Posture Audit in Shell", meta: "CONSOLE", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); runConsole("audit"); } },
-  { label: "Jump to 01 // Live Code Audit (Break → Fix)", meta: "SECTION", run: () => location.assign("#inspector") },
+  { label: "Jump to 01 // Attack Chain → Defense Simulator", meta: "STORY", run: () => location.assign("#killchain") },
+  { label: "Jump to 02 // Live Code Audit (Break → Fix)", meta: "SECTION", run: () => location.assign("#inspector") },
   { label: "Jump to 02 // Client-Side AppSec Lab", meta: "LAB", run: () => location.assign("#lab") },
   { label: "Jump to 03 // Secure SDLC Control Gates", meta: "SECTION", run: () => location.assign("#sdlc") },
   { label: "Jump to 04 // Project Dossiers", meta: "SECTION", run: () => location.assign("#projects") },
@@ -1244,3 +1245,286 @@ if (playbooksGrid) {
     playbooksGrid.appendChild(card);
   });
 }
+
+// ============================================================
+// Multi-Surface Attack Chain -> Defense-in-Depth Simulator
+// ============================================================
+const attackSurfaces = {
+  api: {
+    target: "SURFACE: MULTI-TENANT WEB / ERP API",
+    stages: [
+      {
+        step: "STAGE 01 // RECON & ENUMERATION",
+        title: "Endpoint Discovery & Verbose Error Leakage",
+        finding: "Stack Trace & Sequential API Route Exposure (CWE-209)",
+        severity: "medium",
+        sevLabel: "MEDIUM · CVSS 5.3",
+        attack: "An attacker fuzzes REST routes and triggers malformed requests. Verbose ASP.NET / Node.js stack traces leak controller names, ORM structure, and sequential integer IDs.",
+        defense: "I enforce generic error handlers, disable debug middleware in production, validate schemas at the edge, and map exposed routes early during threat modeling.",
+        skills: ["Threat Modeling", "API Hardening", "OWASP ASVS"]
+      },
+      {
+        step: "STAGE 02 // LATERAL DATA ACCESS",
+        title: "Broken Object-Level Authorization (IDOR)",
+        finding: "Unscoped Object Lookup on /api/bookings/{id} (CWE-639)",
+        severity: "high",
+        sevLabel: "HIGH · CVSS 8.1",
+        attack: "Using a low-privilege account, the attacker increments booking IDs and extracts other tenants' PII, invoices, and private records because ownership is never verified server-side.",
+        defense: "I scope every database query directly to the authenticated subject claim, enforce UUIDs, write custom Semgrep rules to flag unscoped lookups, and add negative authZ tests.",
+        skills: ["Code Audit", "Semgrep", "AuthZ Design"]
+      },
+      {
+        step: "STAGE 03 // DATABASE COMPROMISE",
+        title: "SQL Injection in Query Filter",
+        finding: "Unsanitized String Interpolation in SQL Query (CWE-89)",
+        severity: "critical",
+        sevLabel: "CRITICAL · CVSS 9.8",
+        attack: "The attacker injects a UNION payload into a status filter parameter, bypassing application logic to dump user credential tables and administrative records.",
+        defense: "I enforce parameterized prepared statements, strict allow-list validation on query inputs, and SAST PR gates that block raw SQL string concatenation before merge.",
+        skills: ["SAST Gates", "Secure Coding", "Input Allow-Lists"]
+      },
+      {
+        step: "STAGE 04 // FULL EXFILTRATION",
+        title: "Unbounded Data Exposure & Missing Browser Defenses",
+        finding: "Raw Entity Serialization & Missing CSP / HSTS Headers",
+        severity: "critical",
+        sevLabel: "CRITICAL · CVSS 9.1",
+        attack: "Chaining over-exposed API responses with missing CSP/HSTS headers lets the attacker exfiltrate sensitive payloads and hijack active admin sessions.",
+        defense: "I enforce explicit DTO projections, least-privilege DB roles, hardened security headers (CSP, HSTS, X-Frame-Options), and verify the live surface with Burp Suite.",
+        skills: ["Burp Suite", "Security Headers", "Least Privilege"]
+      }
+    ]
+  },
+  auth: {
+    target: "SURFACE: AUTHENTICATION & JWT SESSION LAYER",
+    stages: [
+      {
+        step: "STAGE 01 // TOKEN RECON",
+        title: "Sensitive Claims Exposed in JWT Payload",
+        finding: "Unencrypted PII & Internal Roles in Base64URL Claims (CWE-200)",
+        severity: "medium",
+        sevLabel: "MEDIUM · CVSS 5.9",
+        attack: "The attacker decodes their own JWT locally and discovers internal role names, tenant IDs, and sensitive user fields stored directly inside the token payload.",
+        defense: "I keep JWT payloads minimal (opaque sub, iss, aud, exp only), strip PII/secrets from claims, and keep sensitive authorization state server-side.",
+        skills: ["JWT Auditing", "Privacy by Design", "Threat Modeling"]
+      },
+      {
+        step: "STAGE 02 // SIGNATURE BYPASS",
+        title: "Algorithm Confusion & Weak Signing Secret",
+        finding: "Accepting alg:none or Brute-Forceable HS256 Secret (CWE-347)",
+        severity: "critical",
+        sevLabel: "CRITICAL · CVSS 9.8",
+        attack: "The attacker strips the signature with alg:none or cracks a weak HS256 secret offline, allowing them to forge valid tokens for any user in the system.",
+        defense: "I mandate asymmetric RS256/ES256 signing with strict server-side algorithm allow-lists, key rotation via JWKS, and automated token validation checks.",
+        skills: ["Crypto Hygiene", "Code Review", "OWASP A07"]
+      },
+      {
+        step: "STAGE 03 // SESSION PERSISTENCE",
+        title: "Non-Expiring Token Replay",
+        finding: "Missing exp Claim & No Token Revocation Strategy (CWE-613)",
+        severity: "high",
+        sevLabel: "HIGH · CVSS 7.5",
+        attack: "A stolen token from browser storage or logs remains valid indefinitely — even after password reset or logout — giving the attacker persistent access.",
+        defense: "I enforce short-lived 15-minute access tokens, rotating HttpOnly refresh tokens with reuse detection, and strict iss/aud/exp validation on every request.",
+        skills: ["Session Hardening", "Secure SDLC", "DAST / Burp"]
+      },
+      {
+        step: "STAGE 04 // ADMIN TAKEOVER",
+        title: "Vertical Privilege Escalation to Superadmin",
+        finding: "Client-Trusted Role Claim Without Server RBAC Check (CWE-269)",
+        severity: "critical",
+        sevLabel: "CRITICAL · CVSS 9.6",
+        attack: "With a forged or stale elevated claim, the attacker accesses admin endpoints, creates backdoor accounts, and takes full control of the tenant environment.",
+        defense: "I enforce centralized server-side RBAC policies, step-up verification for sensitive admin actions, and automated negative-case authorization tests in CI.",
+        skills: ["RBAC Enforcement", "AuthZ Testing", "Burp Suite"]
+      }
+    ]
+  },
+  cicd: {
+    target: "SURFACE: CI/CD PIPELINES & SOFTWARE SUPPLY CHAIN",
+    stages: [
+      {
+        step: "STAGE 01 // CREDENTIAL FOOTHOLD",
+        title: "Hardcoded Secrets in Git History",
+        finding: "Leaked Cloud Keys & PATs Committed in .env (CWE-798)",
+        severity: "critical",
+        sevLabel: "CRITICAL · CVSS 9.1",
+        attack: "An attacker scans public or leaked commits and harvests an active AWS key or GitHub PAT, gaining immediate access to repositories and build infrastructure.",
+        defense: "I deploy pre-commit and CI secret scanning, rotate exposed credentials immediately, and replace static keys with OIDC short-lived federation and encrypted secret stores.",
+        skills: ["Secret Scanning", "OIDC / Vault", "DevSecOps"]
+      },
+      {
+        step: "STAGE 02 // PIPELINE INJECTION",
+        title: "Compromised Mutable Third-Party Action",
+        finding: "Unpinned GitHub Action Referenced via @main Tag (CWE-829)",
+        severity: "high",
+        sevLabel: "HIGH · CVSS 8.4",
+        attack: "A third-party workflow action referenced by a mutable branch tag is hijacked upstream, silently executing malicious code inside the CI runner during every PR.",
+        defense: "I pin all third-party GitHub Actions to immutable 40-character commit SHAs, audit workflow dependencies, and restrict untrusted pull_request_target triggers.",
+        skills: ["Supply-Chain Security", "GitHub Actions", "SHA Pinning"]
+      },
+      {
+        step: "STAGE 03 // TOKEN ESCALATION",
+        title: "Over-Privileged CI/CD Workflow Token",
+        finding: "Default write-all GITHUB_TOKEN Permissions (CWE-269)",
+        severity: "high",
+        sevLabel: "HIGH · CVSS 8.2",
+        attack: "From a compromised build step, the attacker leverages an over-scoped GITHUB_TOKEN to push unauthorized commits directly to main or tamper with releases.",
+        defense: "I lock down every workflow with explicit permissions: contents: read at the root, grant granular job-level scopes only where needed, and enforce branch protection.",
+        skills: ["Least Privilege", "CI/CD Hardening", "OWASP CI/CD"]
+      },
+      {
+        step: "STAGE 04 // POISONED RELEASE",
+        title: "Backdoored Build Shipped to Production",
+        finding: "No Automated SAST / SCA Gate or Artifact Verification",
+        severity: "critical",
+        sevLabel: "CRITICAL · CVSS 9.8",
+        attack: "Without security gates or provenance checks, malicious dependencies or tampered build outputs deploy straight to production users undetected.",
+        defense: "I embed high-signal Semgrep SAST, Trivy SCA/container gates, dependency lockfiles, and signed release verification so poisoned builds fail before merge.",
+        skills: ["Semgrep", "Trivy", "Build Integrity"]
+      }
+    ]
+  },
+  cloud: {
+    target: "SURFACE: CONTAINERS, CLOUD & RUNTIME",
+    stages: [
+      {
+        step: "STAGE 01 // ENTRY VIA IMAGE",
+        title: "Vulnerable OS & Runtime Packages in Container",
+        finding: "Critical Unpatched RCE CVEs in Bloated Base Image (CWE-1104)",
+        severity: "high",
+        sevLabel: "HIGH · CVSS 8.6",
+        attack: "An attacker exploits a known RCE vulnerability in an outdated library shipped inside a bloated base image to gain shell execution inside the running container.",
+        defense: "I strip images down to minimal Alpine/distroless bases, remove unnecessary shells/packages, and enforce Trivy HIGH/CRITICAL image gates on every CI build.",
+        skills: ["Trivy", "Docker Hardening", "SCA"]
+      },
+      {
+        step: "STAGE 02 // CONTAINER ESCALATION",
+        title: "Root Execution & Writable Container Filesystem",
+        finding: "Container Running as UID 0 with Excess Linux Capabilities (CWE-250)",
+        severity: "high",
+        sevLabel: "HIGH · CVSS 7.8",
+        attack: "Because the app runs as root with full Linux capabilities and a writable filesystem, the attacker drops persistence tools and probes for host escape paths.",
+        defense: "I enforce non-root USER directives, read-only root filesystems, dropped Linux capabilities (cap_drop: ALL), and hardened runtime profiles.",
+        skills: ["Linux Hardening", "Container Security", "Least Privilege"]
+      },
+      {
+        step: "STAGE 03 // CLOUD LATERAL PIVOT",
+        title: "Over-Permissive Cloud IAM & Metadata Abuse",
+        finding: "SSRF / Exposed Metadata Credential Theft & Wildcard IAM",
+        severity: "critical",
+        sevLabel: "CRITICAL · CVSS 9.0",
+        attack: "From inside the workload, the attacker queries cloud metadata endpoints or abuses wildcard IAM policies to pivot into storage buckets and production databases.",
+        defense: "I enforce IMDSv2, tightly scoped workload IAM roles, egress network segmentation, and SSRF protections on all outbound HTTP fetchers.",
+        skills: ["Cloud Security", "Network Segmentation", "SSRF Defense"]
+      },
+      {
+        step: "STAGE 04 // UNDETECTED PERSISTENCE",
+        title: "Blind Spots Across Assets & Live Surfaces",
+        finding: "Missing Asset Inventory & Continuous Verification (CWE-778)",
+        severity: "high",
+        sevLabel: "HIGH · CVSS 8.0",
+        attack: "Shadow services and untracked endpoints leave the attacker with long-term persistence across the environment without triggering triage alerts.",
+        defense: "I combine asset visibility, prioritized vulnerability triage, and continuous offensive validation (Burp Suite & AI-assisted pentesting like ARTEX) to close blind spots.",
+        skills: ["Risk Triage", "Asset Visibility", "AI Pentesting"]
+      }
+    ]
+  }
+};
+
+let activeSurface = "api";
+const defendedMap = {
+  api: [false, false, false, false],
+  auth: [false, false, false, false],
+  cicd: [false, false, false, false],
+  cloud: [false, false, false, false]
+};
+
+const kcStagesEl = document.getElementById("kc-stages");
+const kcStatusBar = document.getElementById("kc-status-bar");
+const kcStatusDot = document.getElementById("kc-status-dot");
+const kcStatusText = document.getElementById("kc-status-text");
+const kcSurfaceTarget = document.getElementById("kc-surface-target");
+const kcAllAttackBtn = document.getElementById("kc-all-attack");
+const kcAllDefendBtn = document.getElementById("kc-all-defend");
+
+function renderKillChain() {
+  if (!kcStagesEl) return;
+  const surface = attackSurfaces[activeSurface];
+  const flags = defendedMap[activeSurface];
+  const blockedCount = flags.filter(Boolean).length;
+  const total = surface.stages.length;
+
+  kcSurfaceTarget.textContent = surface.target;
+
+  if (blockedCount === 0) {
+    kcStatusBar.className = "kc-status-bar";
+    kcStatusDot.className = "kc-status-dot";
+    kcStatusText.textContent = `${total} / ${total} STAGES EXPLOITABLE — FULL SYSTEM TAKEOVER PATH OPEN`;
+  } else if (blockedCount < total) {
+    kcStatusBar.className = "kc-status-bar partial";
+    kcStatusDot.className = "kc-status-dot warn";
+    kcStatusText.textContent = `${blockedCount} / ${total} STAGES BLOCKED — CHAIN DISRUPTED (${total - blockedCount} EXPOSURE${total - blockedCount > 1 ? "S" : ""} REMAINING)`;
+  } else {
+    kcStatusBar.className = "kc-status-bar secured";
+    kcStatusDot.className = "kc-status-dot ok";
+    kcStatusText.textContent = `${total} / ${total} STAGES BLOCKED — DEFENSE-IN-DEPTH ACTIVE ACROSS ENTIRE SURFACE`;
+  }
+
+  kcAllAttackBtn?.classList.toggle("active", blockedCount === 0);
+  kcAllDefendBtn?.classList.toggle("active", blockedCount === total);
+
+  kcStagesEl.innerHTML = "";
+  surface.stages.forEach((st, idx) => {
+    const isDefended = flags[idx];
+    const card = document.createElement("article");
+    card.className = `kc-card${isDefended ? " defended" : ""}`;
+    card.innerHTML = `
+      <div class="kc-card-top">
+        <span class="kc-step-label">${st.step}</span>
+        <div class="kc-sev-wrap">
+          <span class="sev-pill ${st.severity}">${st.sevLabel}</span>
+          <span class="kc-state-pill">${isDefended ? "BLOCKED" : "EXPLOITABLE"}</span>
+        </div>
+      </div>
+      <h3>${st.title}</h3>
+      <div class="kc-finding"><span>FINDING:</span>${st.finding}</div>
+      <p class="kc-story">${st.attack}</p>
+      ${isDefended ? `
+        <div class="kc-defense-box">
+          <strong>MY APPSEC COUNTERMEASURE</strong>
+          <p>${st.defense}</p>
+        </div>` : ""}
+      <div class="kc-card-foot">
+        <div class="kc-skills">${st.skills.map((s) => `<span>${s}</span>`).join("")}</div>
+        <button type="button" class="kc-toggle-stage">${isDefended ? "Simulate Exploit" : "Apply Defense →"}</button>
+      </div>
+    `;
+    card.querySelector(".kc-toggle-stage")?.addEventListener("click", () => {
+      defendedMap[activeSurface][idx] = !defendedMap[activeSurface][idx];
+      renderKillChain();
+    });
+    kcStagesEl.appendChild(card);
+  });
+}
+
+document.querySelectorAll(".kc-surface").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    activeSurface = btn.dataset.surface;
+    document.querySelectorAll(".kc-surface").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderKillChain();
+  });
+});
+
+kcAllAttackBtn?.addEventListener("click", () => {
+  defendedMap[activeSurface] = [false, false, false, false];
+  renderKillChain();
+});
+
+kcAllDefendBtn?.addEventListener("click", () => {
+  defendedMap[activeSurface] = [true, true, true, true];
+  renderKillChain();
+});
+
+renderKillChain();
