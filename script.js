@@ -10,7 +10,7 @@ function toggleTheme() {
 
 themeToggle?.addEventListener("click", toggleTheme);
 
-// Subtle cursor spotlight on Bento cards
+// Subtle cursor spotlight on security cards
 document.querySelectorAll(".spotlight").forEach((card) => {
   card.addEventListener("mousemove", (e) => {
     const rect = card.getBoundingClientRect();
@@ -19,56 +19,142 @@ document.querySelectorAll(".spotlight").forEach((card) => {
   });
 });
 
-// Interactive Secure SDLC stages
+// Interactive AppSec Console
+const consoleOutput = document.getElementById("console-output");
+const consoleForm = document.getElementById("console-form");
+const consoleInput = document.getElementById("console-input");
+
+const consoleCommands = {
+  help: () => `
+    <div class="log-block">
+      <div><span class="k">whoami</span>    Operator profile &amp; role</div>
+      <div><span class="k">stack</span>     AppSec, DevSecOps &amp; dev toolbox</div>
+      <div><span class="k">scan</span>      Run simulated AppSec posture check</div>
+      <div><span class="k">contact</span>   Verified email &amp; social channels</div>
+      <div><span class="k">clear</span>     Clear console output</div>
+    </div>`,
+  whoami: () => `
+    <div class="log-block">
+      <div><span class="k">OPERATOR</span>  Jolayemi Samuel (@Jolayemisamuel)</div>
+      <div><span class="k">ROLE</span>      Application Security Engineer · DevSecOps</div>
+      <div><span class="k">BASE</span>      Nigeria (UTC+1)</div>
+      <div><span class="k">MISSION</span>   Make the secure path the default path.</div>
+    </div>`,
+  stack: () => `
+    <div class="log-block">
+      <div><span class="k">APPSEC</span>    Threat Modeling · OWASP · Burp · Semgrep · Trivy</div>
+      <div><span class="k">DEVSECOPS</span> GitHub Actions · Docker · Linux · Secret Scanning</div>
+      <div><span class="k">CODE</span>      C#/.NET · TypeScript · Node.js · Python · Go · PHP</div>
+    </div>`,
+  scan: () => `
+    <div class="log-block">
+      <div><span class="k">[PASS]</span>    Threat Model &amp; AuthZ boundaries verified</div>
+      <div><span class="k">[PASS]</span>    SAST + SCA + Secret scanning active in CI/CD</div>
+      <div><span class="k">[PASS]</span>    TLS 1.3 enforced · Zero hardcoded credentials</div>
+      <div><span class="k">[INFO]</span>    0 critical blockers — ready for production</div>
+    </div>`,
+  contact: () => `
+    <div class="log-block">
+      <div><span class="k">EMAIL</span>     sjolayemi@gmail.com</div>
+      <div><span class="k">GITHUB</span>    github.com/Jolayemisamuel</div>
+      <div><span class="k">LINKEDIN</span>  linkedin.com/in/jolayemi-samuel-adewunmi-b06bb3125</div>
+      <div><span class="k">X</span>         @Samuelson_A</div>
+    </div>`
+};
+
+function runConsoleCommand(raw) {
+  const cmd = raw.trim().toLowerCase();
+  if (!cmd || !consoleOutput) return;
+
+  if (cmd === "clear") {
+    consoleOutput.innerHTML = `<div class="log-line muted">Console cleared. Type <span class="hl">help</span> for available commands.</div>`;
+    return;
+  }
+
+  const echo = document.createElement("div");
+  echo.className = "log-line";
+  echo.innerHTML = `<span class="prompt">sec@jolayemi:~$</span> ${cmd.replace(/</g, "&lt;")}`;
+  consoleOutput.appendChild(echo);
+
+  const res = document.createElement("div");
+  if (consoleCommands[cmd]) {
+    res.innerHTML = consoleCommands[cmd]();
+  } else {
+    res.innerHTML = `<div class="log-line muted">Unknown command: "${cmd.replace(/</g, "&lt;")}". Try <span class="hl">help</span>.</div>`;
+  }
+  consoleOutput.appendChild(res);
+  consoleOutput.scrollTop = consoleOutput.scrollHeight;
+}
+
+consoleForm?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  runConsoleCommand(consoleInput.value);
+  consoleInput.value = "";
+});
+
+document.querySelectorAll(".console-shortcuts button").forEach((btn) => {
+  btn.addEventListener("click", () => runConsoleCommand(btn.dataset.cmd));
+});
+
+// Interactive Secure SDLC Control Gates
 const sdlcData = {
   design: {
-    badge: "SHIFT LEFT",
-    heading: "Threat Modeling & Secure Design Reviews",
-    desc: "Before code ships, I map trust boundaries, authentication flows, and data exposure risks with engineers so architectural flaws are eliminated early when they are cheapest to fix.",
+    type: "PREVENTIVE",
+    typeClass: "ok",
+    phase: "PHASE: ARCHITECTURE",
+    heading: "Threat Modeling & Architecture Review",
+    desc: "Mapping trust boundaries, authentication surfaces, and data-flow risks before implementation begins — eliminating systemic flaws while changes are still cheap.",
     points: [
-      "STRIDE-based threat modeling for APIs, auth flows, and multi-tenant systems",
-      "Reviewing access control boundaries, data classification, and third-party integrations",
-      "Documenting pragmatic security requirements developers can actually implement"
+      "STRIDE threat modeling across APIs, auth flows, and multi-tenant boundaries",
+      "Access-control matrix validation and third-party integration risk reviews",
+      "Pragmatic security acceptance criteria written in developer language"
     ],
-    tags: ["Threat Models", "AuthZ Matrix", "OWASP ASVS", "API Specs"]
+    tags: ["STRIDE", "OWASP ASVS", "AuthZ Matrix", "Data Flow Audit"]
   },
   code: {
-    badge: "SECURE ENGINEERING",
-    heading: "Hands-On Code & Pull Request Reviews",
-    desc: "With a full-stack background in C#/.NET, Node.js, and Python, I review high-risk code changes directly alongside developers to catch injection, broken access control, and business-logic flaws.",
+    type: "PREVENTIVE",
+    typeClass: "ok",
+    phase: "PHASE: IMPLEMENTATION",
+    heading: "Hands-On Secure Code & PR Audits",
+    desc: "Leveraging a full-stack background in C#/.NET, Node.js, and Python to audit high-risk pull requests for injection, broken access control, and subtle business-logic flaws.",
     points: [
-      "Targeted reviews for auth, payments, file handling, and sensitive data paths",
-      "Writing custom Semgrep rules to eliminate recurring vulnerability classes",
-      "Pairing with engineers on idiomatic, maintainable security fixes"
+      "Deep reviews of authentication, session handling, payments, and file-upload paths",
+      "Authoring targeted Semgrep rules to eliminate recurring vulnerability classes",
+      "Pairing directly with engineers on clean, idiomatic remediation"
     ],
-    tags: ["Code Review", "Semgrep Rules", "OWASP Top 10", "Secure Patterns"]
+    tags: ["Code Audit", "Semgrep", "OWASP Top 10", "Secure Patterns"]
   },
   cicd: {
-    badge: "DEVSECOPS",
-    heading: "Automated CI/CD & Container Guardrails",
-    desc: "I embed automated security checks into GitHub Actions and container builds — carefully tuned for high signal and low noise so engineering teams trust the pipeline.",
+    type: "AUTOMATED GATE",
+    typeClass: "ok",
+    phase: "PHASE: BUILD & DEPLOY",
+    heading: "DevSecOps CI/CD & Container Guardrails",
+    desc: "Embedding high-signal automated security gates into GitHub Actions and container pipelines so critical CVEs and leaked secrets are stopped before merge.",
     points: [
-      "Integrating SAST, SCA, secret scanning, and container image scanning into PR checks",
-      "Hardening Dockerfiles, base images, and least-privilege workflow permissions",
-      "Preventing leaked credentials and critical CVEs before merge"
+      "Integrating SAST, SCA, secret detection, and container scanning on every PR",
+      "Hardening Dockerfiles, base images, and least-privilege GitHub workflow tokens",
+      "Tuning rule noise down so engineering teams trust every alert"
     ],
     tags: ["GitHub Actions", "Trivy", "Docker", "Secret Scanning"]
   },
   triage: {
-    badge: "VALIDATION & FIX",
+    type: "OFFENSIVE & TRIAGE",
+    typeClass: "warn",
+    phase: "PHASE: VERIFICATION",
     heading: "Security Testing, Triage & Remediation",
-    desc: "Findings only matter when they lead to real risk reduction. I validate exploitability, prioritize by business impact, and drive remediation to completion.",
+    desc: "Validating real exploitability over raw scanner counts — testing live web/API surfaces, prioritizing by business impact, and driving fixes to closure.",
     points: [
-      "Manual web & API testing with Burp Suite alongside automated DAST coverage",
-      "Filtering false positives so engineering sprints stay focused on real risk",
-      "Exploring AI-assisted pentesting and codebase intelligence to scale coverage"
+      "Manual web and API security testing with Burp Suite alongside DAST",
+      "Triaging reports to separate real exploit paths from false positives",
+      "Experimenting with AI-assisted autonomous pentesting and codebase intelligence"
     ],
     tags: ["Burp Suite", "DAST", "Risk Triage", "AI Pentesting"]
   }
 };
 
 const sdlcTabs = document.querySelectorAll(".sdlc-tab");
-const sdlcBadge = document.getElementById("sdlc-badge");
+const sdlcType = document.getElementById("sdlc-type");
+const sdlcPhase = document.getElementById("sdlc-phase");
 const sdlcHeading = document.getElementById("sdlc-heading");
 const sdlcDesc = document.getElementById("sdlc-desc");
 const sdlcList = document.getElementById("sdlc-list");
@@ -86,7 +172,9 @@ sdlcTabs.forEach((tab) => {
     tab.classList.add("active");
     tab.setAttribute("aria-selected", "true");
 
-    sdlcBadge.textContent = data.badge;
+    sdlcType.textContent = data.type;
+    sdlcType.className = `sev-badge ${data.typeClass}`;
+    sdlcPhase.textContent = data.phase;
     sdlcHeading.textContent = data.heading;
     sdlcDesc.textContent = data.desc;
     sdlcList.innerHTML = data.points.map((p) => `<li>${p}</li>`).join("");
@@ -137,15 +225,15 @@ const cmdInput = document.getElementById("cmd-input");
 const cmdList = document.getElementById("cmd-list");
 
 const actions = [
-  { label: "Jump to AppSec Workflow", meta: "Section", run: () => location.assign("#sdlc") },
-  { label: "Jump to Selected Projects", meta: "Section", run: () => location.assign("#projects") },
-  { label: "Jump to Toolbox", meta: "Section", run: () => location.assign("#stack") },
-  { label: "Jump to Contact", meta: "Section", run: () => location.assign("#contact") },
-  { label: "Copy Email (sjolayemi@gmail.com)", meta: "Action", run: () => navigator.clipboard?.writeText("sjolayemi@gmail.com") },
-  { label: "Toggle Light / Dark Theme", meta: "Theme", run: () => toggleTheme() },
-  { label: "Open GitHub Profile", meta: "External", run: () => window.open("https://github.com/Jolayemisamuel", "_blank", "noopener") },
-  { label: "Open LinkedIn Profile", meta: "External", run: () => window.open("https://www.linkedin.com/in/jolayemi-samuel-adewunmi-b06bb3125/", "_blank", "noopener") },
-  { label: "Open X (@Samuelson_A)", meta: "External", run: () => window.open("https://twitter.com/Samuelson_A", "_blank", "noopener") }
+  { label: "Run AppSec Posture Scan in Console", meta: "CONSOLE", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); runConsoleCommand("scan"); } },
+  { label: "Jump to 01 // Secure SDLC Gates", meta: "SECTION", run: () => location.assign("#sdlc") },
+  { label: "Jump to 02 // Case Files & Radar", meta: "SECTION", run: () => location.assign("#projects") },
+  { label: "Jump to 03 // Technical Arsenal", meta: "SECTION", run: () => location.assign("#stack") },
+  { label: "Jump to 04 // Open Channel", meta: "SECTION", run: () => location.assign("#contact") },
+  { label: "Copy Email (sjolayemi@gmail.com)", meta: "ACTION", run: () => navigator.clipboard?.writeText("sjolayemi@gmail.com") },
+  { label: "Toggle Light / Dark Theme", meta: "THEME", run: () => toggleTheme() },
+  { label: "Open GitHub Profile", meta: "EXTERNAL", run: () => window.open("https://github.com/Jolayemisamuel", "_blank", "noopener") },
+  { label: "Open LinkedIn Profile", meta: "EXTERNAL", run: () => window.open("https://www.linkedin.com/in/jolayemi-samuel-adewunmi-b06bb3125/", "_blank", "noopener") }
 ];
 
 function renderCommands(query = "") {

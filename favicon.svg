@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0d0e11"/>
-  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#262932" stroke-width="2"/>
-  <text x="32" y="42" text-anchor="middle" fill="#f5f5f2" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" letter-spacing="-1">JS</text>
-  <circle cx="50" cy="15" r="4.5" fill="#f97316"/>
+  <rect width="64" height="64" rx="12" fill="#07090b"/>
+  <rect x="3" y="3" width="58" height="58" rx="9" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <path d="M32 12 L48 18 V31 C48 41.5 41 49.2 32 52.5 C23 49.2 16 41.5 16 31 V18 Z" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M25.5 32.5 L30 37 L39.5 26.5" fill="none" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
