@@ -1472,12 +1472,12 @@ h2 {
 .operator-role {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.67rem;
+  font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.05em;
   color: var(--muted);
-  margin-top: 2px;
 }
 
 /* Live GitHub Telemetry Bar */
