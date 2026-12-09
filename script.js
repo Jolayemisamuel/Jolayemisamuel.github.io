@@ -1,11 +1,13 @@
 // Theme Toggle
 const root = document.documentElement;
 const themeToggle = document.getElementById("theme-toggle");
+let syncThreeTheme = null;
 
 function toggleTheme() {
   const next = root.dataset.theme === "dark" ? "light" : "dark";
   root.dataset.theme = next;
   localStorage.setItem("theme", next);
+  if (syncThreeTheme) syncThreeTheme(next);
 }
 
 themeToggle?.addEventListener("click", toggleTheme);
@@ -30,143 +32,274 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 
-// Scroll Progress Bar
+// Scroll Progress Bar + Active Nav Section Tracking
 const progressEl = document.getElementById("scroll-progress");
+const navLinks = document.querySelectorAll(".nav-links a[data-section]");
+const trackedSections = Array.from(navLinks)
+  .map((a) => document.getElementById(a.dataset.section))
+  .filter(Boolean);
+
 window.addEventListener("scroll", () => {
-  if (!progressEl) return;
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-  progressEl.style.width = `${pct}%`;
+  if (progressEl) {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressEl.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+  }
+  const scrollMid = window.scrollY + window.innerHeight * 0.35;
+  let currentId = "";
+  for (const sec of trackedSections) {
+    if (sec.offsetTop <= scrollMid) currentId = sec.id;
+  }
+  navLinks.forEach((a) => a.classList.toggle("active", a.dataset.section === currentId));
 }, { passive: true });
 
-// Interactive 60fps Defense Mesh Canvas
-(function initDefenseMesh() {
-  const canvas = document.getElementById("mesh-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+// Three.js 3D Interactive Security Globe & Defense Topology
+(function initThreeGlobe() {
+  const container = document.getElementById("three-stage");
+  if (!container || typeof THREE === "undefined") return;
 
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let width = 0;
-  let height = 0;
-  let nodes = [];
-  let pulses = [];
-  const mouse = { x: -9999, y: -9999 };
 
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const count = Math.min(54, Math.max(24, Math.floor((width * height) / 24000)));
-    nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      r: Math.random() * 1.6 + 1.2
-    }));
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+  } catch {
+    return;
   }
 
-  resize();
-  window.addEventListener("resize", resize);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  container.appendChild(renderer.domElement);
 
-  canvas.parentElement?.addEventListener("mousemove", (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mouse.x = e.clientX - rect.left;
-    mouse.y = e.clientY - rect.top;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(44, container.clientWidth / container.clientHeight, 0.1, 100);
+  camera.position.set(0, 0, 7.6);
+
+  const globeGroup = new THREE.Group();
+  scene.add(globeGroup);
+
+  function positionGlobe() {
+    const wide = window.innerWidth > 980;
+    globeGroup.position.set(wide ? 2.15 : 0, wide ? -0.05 : 0.35, 0);
+    globeGroup.scale.setScalar(wide ? 1.0 : 0.78);
+  }
+  positionGlobe();
+
+  // 1. Inner Core Geodesic Wireframe
+  const wireGeo = new THREE.IcosahedronGeometry(2.05, 3);
+  const wireMat = new THREE.MeshBasicMaterial({
+    color: 0x10b981,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.16
+  });
+  const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+  globeGroup.add(wireMesh);
+
+  // 2. Surface Node Lattice (Fibonacci Sphere Points)
+  const nodeCount = 420;
+  const positions = new Float32Array(nodeCount * 3);
+  const nodeVectors = [];
+  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < nodeCount; i++) {
+    const y = 1 - (i / (nodeCount - 1)) * 2;
+    const radiusAtY = Math.sqrt(1 - y * y);
+    const theta = goldenAngle * i;
+    const r = 2.08;
+    const x = Math.cos(theta) * radiusAtY * r;
+    const z = Math.sin(theta) * radiusAtY * r;
+    const py = y * r;
+    positions[i * 3] = x;
+    positions[i * 3 + 1] = py;
+    positions[i * 3 + 2] = z;
+    nodeVectors.push(new THREE.Vector3(x, py, z));
+  }
+  const pointsGeo = new THREE.BufferGeometry();
+  pointsGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  const pointsMat = new THREE.PointsMaterial({
+    color: 0x34d399,
+    size: 0.042,
+    transparent: true,
+    opacity: 0.85
+  });
+  const pointsCloud = new THREE.Points(pointsGeo, pointsMat);
+  globeGroup.add(pointsCloud);
+
+  // 3. Outer Shield Shell
+  const shieldGeo = new THREE.IcosahedronGeometry(2.42, 1);
+  const shieldMat = new THREE.MeshBasicMaterial({
+    color: 0x94a3b8,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.08
+  });
+  const shieldMesh = new THREE.Mesh(shieldGeo, shieldMat);
+  globeGroup.add(shieldMesh);
+
+  // 4. Orbital Defense Rings + Travelling Satellites
+  const rings = [];
+  const ringConfigs = [
+    { r: 2.75, rx: 1.15, ry: 0.35, color: 0x10b981, opacity: 0.32, speed: 0.012 },
+    { r: 3.05, rx: -0.95, ry: 0.65, color: 0xf59e0b, opacity: 0.24, speed: -0.009 }
+  ];
+
+  ringConfigs.forEach((cfg) => {
+    const ringGeo = new THREE.TorusGeometry(cfg.r, 0.008, 12, 128);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: cfg.color,
+      transparent: true,
+      opacity: cfg.opacity
+    });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.rotation.set(cfg.rx, cfg.ry, 0);
+
+    const satGeo = new THREE.SphereGeometry(0.055, 12, 12);
+    const satMat = new THREE.MeshBasicMaterial({ color: cfg.color });
+    const sat = new THREE.Mesh(satGeo, satMat);
+    ring.add(sat);
+
+    globeGroup.add(ring);
+    rings.push({ ring, sat, r: cfg.r, speed: cfg.speed, angle: Math.random() * Math.PI * 2, mat: ringMat });
   });
 
-  canvas.parentElement?.addEventListener("mouseleave", () => {
-    mouse.x = -9999;
-    mouse.y = -9999;
+  // 5. Animated 3D Threat-to-Shield Arcs
+  const arcPackets = [];
+  const arcMat = new THREE.LineBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.34 });
+
+  for (let i = 0; i < 9; i++) {
+    const a = nodeVectors[Math.floor(Math.random() * nodeVectors.length)];
+    const b = nodeVectors[Math.floor(Math.random() * nodeVectors.length)];
+    if (a.distanceTo(b) < 1.8) continue;
+
+    const mid = a.clone().add(b).multiplyScalar(0.5).normalize().multiplyScalar(2.75 + Math.random() * 0.45);
+    const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+    const curveGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(36));
+    const line = new THREE.Line(curveGeo, arcMat);
+    globeGroup.add(line);
+
+    const pkt = new THREE.Mesh(
+      new THREE.SphereGeometry(0.04, 10, 10),
+      new THREE.MeshBasicMaterial({ color: i % 3 === 0 ? 0xf59e0b : 0x34d399 })
+    );
+    globeGroup.add(pkt);
+    arcPackets.push({ curve, pkt, t: Math.random(), speed: 0.0045 + Math.random() * 0.004 });
+  }
+
+  // Theme sync for WebGL
+  syncThreeTheme = (theme) => {
+    const light = theme === "light";
+    wireMat.color.setHex(light ? 0x059669 : 0x10b981);
+    wireMat.opacity = light ? 0.2 : 0.16;
+    pointsMat.color.setHex(light ? 0x047857 : 0x34d399);
+    shieldMat.color.setHex(light ? 0x334155 : 0x94a3b8);
+    shieldMat.opacity = light ? 0.12 : 0.08;
+    arcMat.color.setHex(light ? 0x059669 : 0x34d399);
+  };
+  syncThreeTheme(root.dataset.theme);
+
+  // Mouse Parallax + Drag-to-Orbit
+  let targetRotX = 0.15;
+  let targetRotY = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  let isDragging = false;
+  let lastX = 0;
+  let lastY = 0;
+
+  window.addEventListener("mousemove", (e) => {
+    pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
+    pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
+    if (isDragging) {
+      targetRotY += (e.clientX - lastX) * 0.006;
+      targetRotX += (e.clientY - lastY) * 0.006;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    }
   });
 
-  function draw() {
-    const isLight = root.dataset.theme === "light";
-    const lineRgb = isLight ? "5, 150, 105" : "16, 185, 129";
-    const nodeColor = isLight ? "rgba(15, 23, 42, 0.35)" : "rgba(148, 163, 184, 0.45)";
+  container.addEventListener("mousedown", (e) => {
+    isDragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+  });
 
-    ctx.clearRect(0, 0, width, height);
+  window.addEventListener("mouseup", () => { isDragging = false; });
 
-    for (let i = 0; i < nodes.length; i++) {
-      const n = nodes[i];
-      if (!prefersReduced) {
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < 0 || n.x > width) n.vx *= -1;
-        if (n.y < 0 || n.y > height) n.vy *= -1;
-      }
+  window.addEventListener("resize", () => {
+    camera.aspect = container.clientWidth / container.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    positionGlobe();
+  });
 
-      // Connect nearby nodes
-      for (let j = i + 1; j < nodes.length; j++) {
-        const m = nodes[j];
-        const dx = n.x - m.x;
-        const dy = n.y - m.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 155) {
-          const alpha = (1 - dist / 155) * (isLight ? 0.16 : 0.22);
-          ctx.strokeStyle = `rgba(${lineRgb}, ${alpha})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(n.x, n.y);
-          ctx.lineTo(m.x, m.y);
-          ctx.stroke();
-
-          if (!prefersReduced && pulses.length < 14 && Math.random() < 0.0014) {
-            pulses.push({ from: n, to: m, t: 0, speed: 0.014 + Math.random() * 0.01 });
-          }
-        }
-      }
-
-      // Mouse tether
-      const md = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-      if (md < 180) {
-        ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - md / 180) * 0.48})`;
-        ctx.lineWidth = 1.1;
-        ctx.beginPath();
-        ctx.moveTo(n.x, n.y);
-        ctx.lineTo(mouse.x, mouse.y);
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = md < 180 ? `rgba(${lineRgb}, 0.9)` : nodeColor;
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Encrypted packet pulses
-    for (let i = pulses.length - 1; i >= 0; i--) {
-      const p = pulses[i];
-      p.t += p.speed;
-      if (p.t >= 1) {
-        pulses.splice(i, 1);
-        continue;
-      }
-      const px = p.from.x + (p.to.x - p.from.x) * p.t;
-      const py = p.from.y + (p.to.y - p.from.y) * p.t;
-      ctx.fillStyle = `rgba(${lineRgb}, 0.95)`;
-      ctx.beginPath();
-      ctx.arc(px, py, 2.3, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
+  function animate() {
     if (!prefersReduced) {
-      requestAnimationFrame(draw);
+      requestAnimationFrame(animate);
     }
+
+    const scrollFactor = Math.min(window.scrollY / 900, 1);
+
+    if (!isDragging && !prefersReduced) {
+      targetRotY += 0.0022;
+    }
+
+    globeGroup.rotation.y += (targetRotY + pointerX * 0.28 - globeGroup.rotation.y) * 0.06;
+    globeGroup.rotation.x += (targetRotX + pointerY * 0.18 + scrollFactor * 0.35 - globeGroup.rotation.x) * 0.06;
+    shieldMesh.rotation.y -= 0.0012;
+    shieldMesh.rotation.x += 0.0008;
+
+    camera.position.z = 7.6 - scrollFactor * 0.9;
+
+    rings.forEach((item) => {
+      item.angle += item.speed;
+      item.sat.position.set(Math.cos(item.angle) * item.r, Math.sin(item.angle) * item.r, 0);
+    });
+
+    arcPackets.forEach((p) => {
+      p.t = (p.t + p.speed) % 1;
+      p.pkt.position.copy(p.curve.getPoint(p.t));
+    });
+
+    renderer.render(scene, camera);
   }
 
-  draw();
+  animate();
 })();
 
-// Interactive AppSec Console
+// Magnetic Buttons
+document.querySelectorAll(".magnetic").forEach((btn) => {
+  btn.addEventListener("mousemove", (e) => {
+    const rect = btn.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
+    const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+  btn.addEventListener("mouseleave", () => {
+    btn.style.transform = "";
+  });
+});
+
+// Interactive AppSec Shell Modal
+const shellModal = document.getElementById("shell-modal");
 const consoleOutput = document.getElementById("console-output");
 const consoleForm = document.getElementById("console-form");
 const consoleInput = document.getElementById("console-input");
+
+function openShell() {
+  if (!shellModal) return;
+  shellModal.hidden = false;
+  shellModal.setAttribute("aria-hidden", "false");
+  setTimeout(() => consoleInput?.focus(), 20);
+}
+
+function closeShell() {
+  if (!shellModal) return;
+  shellModal.hidden = true;
+  shellModal.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("shell-open")?.addEventListener("click", openShell);
+document.getElementById("shell-open-hud")?.addEventListener("click", openShell);
+shellModal?.querySelectorAll("[data-shell-close]").forEach((el) => el.addEventListener("click", closeShell));
 
 const consoleCommands = {
   help: () => `
@@ -406,10 +539,7 @@ function renderAudit() {
   document.getElementById("audit-cwe").textContent = scenario.cwe;
   document.getElementById("audit-owasp").textContent = scenario.owasp;
 
-  document.getElementById("audit-checklist").innerHTML = view.checklist
-    .map((item) => `<li>${item}</li>`)
-    .join("");
-
+  document.getElementById("audit-checklist").innerHTML = view.checklist.map((item) => `<li>${item}</li>`).join("");
   document.getElementById("audit-code").innerHTML = view.lines
     .map((line, idx) => {
       const cls = line.s === "bad" ? "hl-bad" : line.s === "good" ? "hl-good" : "";
@@ -518,7 +648,7 @@ document.querySelectorAll(".rail-step").forEach((btn) => {
 
 renderSdlc("design");
 
-// Project Dossiers + Slide-Over Drawer
+// Project Dossiers + 3D Perspective Tilt + Slide-Over Drawer
 const projects = [
   {
     id: "RADAR-01 // AI PENTESTING",
@@ -668,7 +798,7 @@ drawer?.querySelectorAll("[data-drawer-close]").forEach((el) => el.addEventListe
 if (dossierGrid) {
   projects.forEach((p) => {
     const card = document.createElement("article");
-    card.className = `dossier-card spotlight${p.featured ? " featured" : ""}`;
+    card.className = `dossier-card spotlight tilt-card${p.featured ? " featured" : ""}`;
     card.dataset.category = p.category;
     card.tabIndex = 0;
     card.setAttribute("role", "button");
@@ -706,12 +836,25 @@ document.querySelectorAll(".filter-btn").forEach((btn) => {
   });
 });
 
-// Cursor Spotlight on Cards
+// Cursor Spotlight + Subtle 3D Tilt on Cards
 document.querySelectorAll(".spotlight").forEach((el) => {
   el.addEventListener("mousemove", (e) => {
     const rect = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    el.style.setProperty("--mx", `${x}px`);
+    el.style.setProperty("--my", `${y}px`);
+
+    if (el.classList.contains("tilt-card")) {
+      const rx = ((y / rect.height) - 0.5) * -5.5;
+      const ry = ((x / rect.width) - 0.5) * 5.5;
+      el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+    }
+  });
+  el.addEventListener("mouseleave", () => {
+    if (el.classList.contains("tilt-card")) {
+      el.style.transform = "";
+    }
   });
 });
 
@@ -737,7 +880,8 @@ const cmdInput = document.getElementById("cmd-input");
 const cmdList = document.getElementById("cmd-list");
 
 const actions = [
-  { label: "Run Live Posture Audit in Shell", meta: "CONSOLE", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); runConsole("audit"); } },
+  { label: "Open Interactive AppSec Shell", meta: "SHELL", run: () => openShell() },
+  { label: "Run Live Posture Audit in Shell", meta: "AUDIT", run: () => { openShell(); runConsole("audit"); } },
   { label: "Jump to 01 // Live Code Audit (Break → Fix)", meta: "SECTION", run: () => location.assign("#inspector") },
   { label: "Jump to 02 // Secure SDLC Control Gates", meta: "SECTION", run: () => location.assign("#sdlc") },
   { label: "Jump to 03 // Project Dossiers", meta: "SECTION", run: () => location.assign("#projects") },
@@ -790,13 +934,17 @@ window.addEventListener("keydown", (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
     cmdModal.hidden ? openPalette() : closePalette();
+  } else if (e.key === "`" && document.activeElement?.tagName !== "INPUT") {
+    e.preventDefault();
+    shellModal.hidden ? openShell() : closeShell();
   } else if (e.key === "Escape") {
     if (!cmdModal.hidden) closePalette();
     if (!drawer.hidden) closeDrawer();
+    if (!shellModal.hidden) closeShell();
   }
 });
 
-// Scroll Reveal & Active Nav Highlight
+// Scroll Reveal
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {

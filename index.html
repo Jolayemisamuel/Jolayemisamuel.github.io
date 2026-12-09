@@ -46,8 +46,11 @@
 
       <div class="nav-right">
         <span class="live-clock hide-md" id="live-clock" title="Local time in Nigeria (WAT / UTC+1)">WAT --:--:--</span>
+        <button id="shell-open" class="cmd-btn" type="button" aria-label="Open interactive AppSec shell">
+          <span class="shell-dot"></span>
+          <span>Shell</span>
+        </button>
         <button id="cmd-open" class="cmd-btn" type="button" aria-label="Open command launcher">
-          <span>Command</span>
           <kbd>⌘K</kbd>
         </button>
         <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle Light/Dark theme">
@@ -63,37 +66,37 @@
     </div>
   </header>
 
-  <!-- Full-Bleed Interactive Hero -->
+  <!-- Full-Bleed 3D Interactive Hero Stage -->
   <section id="top" class="hero-stage">
-    <canvas id="mesh-canvas" class="mesh-canvas" aria-hidden="true"></canvas>
+    <div id="three-stage" class="three-stage" aria-hidden="true"></div>
     <div class="hero-vignette" aria-hidden="true"></div>
 
     <div class="container hero-layout">
       <div class="hero-left">
-        <div class="hero-eyebrow">
+        <div class="hero-eyebrow hero-enter" style="--delay: 0ms">
           <span class="pulse-dot"></span>
           <span>APPLICATION SECURITY ENGINEER · DEVSECOPS · NIGERIA</span>
         </div>
 
-        <h1 class="hero-title">
+        <h1 class="hero-title hero-enter" style="--delay: 90ms">
           Think like an<br />
           attacker. <span class="title-accent">Ship like<br />an engineer.</span>
         </h1>
 
-        <p class="hero-desc">
+        <p class="hero-desc hero-enter" style="--delay: 180ms">
           I'm <strong>Jolayemi Samuel</strong> — an Application Security Engineer &amp; Full-Stack Software Developer. I partner with engineering teams to uncover architectural risk, automate high-signal CI/CD security gates, and harden production software from the inside out.
         </p>
 
-        <div class="hero-actions">
-          <a href="#inspector" class="btn btn-primary">
+        <div class="hero-actions hero-enter" style="--delay: 260ms">
+          <a href="#inspector" class="btn btn-primary magnetic">
             <span>Inspect Live Code Audit</span>
             <span class="btn-arrow" aria-hidden="true">→</span>
           </a>
-          <a href="#projects" class="btn btn-glass">View Project Dossiers</a>
-          <button id="copy-email-hero" class="btn btn-ghost" type="button" data-email="sjolayemi@gmail.com">sjolayemi@gmail.com</button>
+          <a href="#projects" class="btn btn-glass magnetic">View Project Dossiers</a>
+          <button id="copy-email-hero" class="btn btn-ghost magnetic" type="button" data-email="sjolayemi@gmail.com">sjolayemi@gmail.com</button>
         </div>
 
-        <div class="hero-telemetry">
+        <div class="hero-telemetry hero-enter" style="--delay: 340ms">
           <div class="tele-stat">
             <span class="tele-k">PRIMARY DOMAIN</span>
             <span class="tele-v">AppSec &amp; Threat Modeling</span>
@@ -109,46 +112,29 @@
         </div>
       </div>
 
-      <!-- Right Interactive Operator Console -->
-      <div class="hero-right">
-        <div class="console-frame">
-          <div class="console-top">
-            <div class="console-id">
-              <span class="led"></span>
-              <span>APPSEC_SHELL // v2.4</span>
-            </div>
-            <span class="console-badge">INTERACTIVE</span>
-          </div>
-
-          <div class="console-screen" id="console-output" aria-live="polite">
-            <div class="c-muted">Interactive operator shell ready. Click a command or type <span class="c-em">help</span>.</div>
-            <div class="c-cmd"><span class="c-prompt">sec@jolayemi:~$</span> whoami</div>
-            <div class="c-block">
-              <div><span class="c-key">OPERATOR</span>  Jolayemi Samuel (@Jolayemisamuel)</div>
-              <div><span class="c-key">ROLE</span>      Application Security Engineer</div>
-              <div><span class="c-key">FOCUS</span>     Secure SDLC · SAST/DAST · Code Audits</div>
-              <div><span class="c-key">STATUS</span>    Open to AppSec &amp; DevSecOps impact</div>
-            </div>
-          </div>
-
-          <div class="console-chips">
-            <button type="button" data-cmd="whoami">whoami</button>
-            <button type="button" data-cmd="audit">audit</button>
-            <button type="button" data-cmd="stack">stack</button>
-            <button type="button" data-cmd="contact">contact</button>
-            <button type="button" data-cmd="clear">clear</button>
-          </div>
-
-          <form class="console-form" id="console-form">
-            <span class="c-prompt">sec@jolayemi:~$</span>
-            <input id="console-input" type="text" placeholder="type command..." autocomplete="off" spellcheck="false" />
-          </form>
+      <!-- Unobstructed 3D Globe HUD Overlay on Right -->
+      <div class="hero-right hero-enter" style="--delay: 220ms">
+        <div class="globe-hud-top">
+          <span class="hud-chip"><span class="hud-dot"></span>3D DEFENSE TOPOLOGY · DRAG TO ORBIT</span>
         </div>
 
-        <div class="channel-strip">
-          <a href="https://github.com/Jolayemisamuel" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/jolayemi-samuel-adewunmi-b06bb3125/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a href="https://twitter.com/Samuelson_A" target="_blank" rel="noopener noreferrer">X (@Samuelson_A) ↗</a>
+        <div class="globe-hud-bottom">
+          <div class="hud-card">
+            <div class="hud-row">
+              <span class="hud-k">NODE</span>
+              <span class="hud-v">LAGOS // UTC+1</span>
+            </div>
+            <div class="hud-row">
+              <span class="hud-k">POSTURE</span>
+              <span class="hud-v em">ZERO-TRUST · HARDENED</span>
+            </div>
+            <div class="hud-links">
+              <a href="https://github.com/Jolayemisamuel" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/jolayemi-samuel-adewunmi-b06bb3125/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href="https://twitter.com/Samuelson_A" target="_blank" rel="noopener noreferrer">X ↗</a>
+              <button type="button" id="shell-open-hud" class="hud-shell-btn">Open Shell ⌘</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -260,7 +246,7 @@
       </div>
     </section>
 
-    <!-- Section 03: Project Dossiers + Slide-Over Drawer -->
+    <!-- Section 03: Project Dossiers + 3D Tilt + Slide-Over Drawer -->
     <section id="projects" class="section reveal">
       <div class="sec-head row-between">
         <div>
@@ -289,7 +275,7 @@
       </div>
 
       <div class="arsenal-grid">
-        <div class="arsenal-card spotlight">
+        <div class="arsenal-card spotlight tilt-card">
           <div class="arsenal-top">
             <h3>Application Security</h3>
             <span class="arsenal-id">SEC_01</span>
@@ -300,7 +286,7 @@
           </div>
         </div>
 
-        <div class="arsenal-card spotlight">
+        <div class="arsenal-card spotlight tilt-card">
           <div class="arsenal-top">
             <h3>DevSecOps &amp; Cloud</h3>
             <span class="arsenal-id">OPS_02</span>
@@ -311,7 +297,7 @@
           </div>
         </div>
 
-        <div class="arsenal-card spotlight">
+        <div class="arsenal-card spotlight tilt-card">
           <div class="arsenal-top">
             <h3>Software Engineering</h3>
             <span class="arsenal-id">ENG_03</span>
@@ -336,11 +322,11 @@
         </div>
 
         <div class="contact-cta">
-          <a href="mailto:sjolayemi@gmail.com" class="btn btn-primary btn-lg">sjolayemi@gmail.com →</a>
+          <a href="mailto:sjolayemi@gmail.com" class="btn btn-primary btn-lg magnetic">sjolayemi@gmail.com →</a>
           <div class="contact-row">
-            <button id="copy-email" class="btn btn-glass" type="button" data-email="sjolayemi@gmail.com">Copy Email</button>
-            <a href="https://www.linkedin.com/in/jolayemi-samuel-adewunmi-b06bb3125/" target="_blank" rel="noopener noreferrer" class="btn btn-glass">LinkedIn ↗</a>
-            <a href="https://github.com/Jolayemisamuel" target="_blank" rel="noopener noreferrer" class="btn btn-glass">GitHub ↗</a>
+            <button id="copy-email" class="btn btn-glass magnetic" type="button" data-email="sjolayemi@gmail.com">Copy Email</button>
+            <a href="https://www.linkedin.com/in/jolayemi-samuel-adewunmi-b06bb3125/" target="_blank" rel="noopener noreferrer" class="btn btn-glass magnetic">LinkedIn ↗</a>
+            <a href="https://github.com/Jolayemisamuel" target="_blank" rel="noopener noreferrer" class="btn btn-glass magnetic">GitHub ↗</a>
           </div>
         </div>
       </div>
@@ -357,6 +343,44 @@
       </div>
     </div>
   </footer>
+
+  <!-- Interactive AppSec Shell Modal -->
+  <div id="shell-modal" class="shell-modal" hidden aria-hidden="true">
+    <div class="shell-backdrop" data-shell-close></div>
+    <div class="console-frame shell-dialog" role="dialog" aria-modal="true" aria-label="Interactive AppSec Shell">
+      <div class="console-top">
+        <div class="console-id">
+          <span class="led"></span>
+          <span>APPSEC_SHELL // INTERACTIVE</span>
+        </div>
+        <button type="button" class="shell-close-btn" data-shell-close aria-label="Close shell">ESC ✕</button>
+      </div>
+
+      <div class="console-screen" id="console-output" aria-live="polite">
+        <div class="c-muted">Interactive operator shell ready. Click a command or type <span class="c-em">help</span>.</div>
+        <div class="c-cmd"><span class="c-prompt">sec@jolayemi:~$</span> whoami</div>
+        <div class="c-block">
+          <div><span class="c-key">OPERATOR</span>  Jolayemi Samuel (@Jolayemisamuel)</div>
+          <div><span class="c-key">ROLE</span>      Application Security Engineer · DevSecOps</div>
+          <div><span class="c-key">FOCUS</span>     Threat Modeling · Code Audits · CI/CD Gates</div>
+          <div><span class="c-key">STATUS</span>    Open to AppSec &amp; DevSecOps collaborations</div>
+        </div>
+      </div>
+
+      <div class="console-chips">
+        <button type="button" data-cmd="whoami">whoami</button>
+        <button type="button" data-cmd="audit">audit</button>
+        <button type="button" data-cmd="stack">stack</button>
+        <button type="button" data-cmd="contact">contact</button>
+        <button type="button" data-cmd="clear">clear</button>
+      </div>
+
+      <form class="console-form" id="console-form">
+        <span class="c-prompt">sec@jolayemi:~$</span>
+        <input id="console-input" type="text" placeholder="type command (help)..." autocomplete="off" spellcheck="false" />
+      </form>
+    </div>
+  </div>
 
   <!-- Slide-Over Project Dossier Drawer -->
   <aside id="dossier-drawer" class="drawer" hidden aria-hidden="true">
@@ -396,13 +420,14 @@
     <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
       <div class="cmd-input-wrap">
         <span class="c-prompt">&gt;</span>
-        <input id="cmd-input" type="text" placeholder="Jump to section, toggle code audit, copy email..." autocomplete="off" />
+        <input id="cmd-input" type="text" placeholder="Jump to section, open shell, copy email..." autocomplete="off" />
         <kbd>ESC</kbd>
       </div>
       <div id="cmd-list" class="cmd-list"></div>
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="./script.js"></script>
 </body>
 </html>
