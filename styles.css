@@ -1431,8 +1431,8 @@ h2 {
 .operator-pill {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 7px 14px 7px 8px;
+  gap: 14px;
+  padding: 6px 18px 6px 6px;
   border-radius: 999px;
   background: var(--surface-glass);
   backdrop-filter: blur(12px);
@@ -1442,11 +1442,13 @@ h2 {
 }
 
 .operator-avatar {
-  width: 34px;
-  height: 34px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border: 2px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  flex-shrink: 0;
 }
 
 .operator-meta {
