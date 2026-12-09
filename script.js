@@ -55,13 +55,13 @@ window.addEventListener("scroll", () => {
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
+    width = window.innerWidth;
+    height = window.innerHeight;
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = Math.min(54, Math.max(24, Math.floor((width * height) / 24000)));
+    const count = Math.min(62, Math.max(28, Math.floor((width * height) / 21000)));
     nodes = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
@@ -74,13 +74,12 @@ window.addEventListener("scroll", () => {
   resize();
   window.addEventListener("resize", resize);
 
-  canvas.parentElement?.addEventListener("mousemove", (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mouse.x = e.clientX - rect.left;
-    mouse.y = e.clientY - rect.top;
+  window.addEventListener("mousemove", (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
   });
 
-  canvas.parentElement?.addEventListener("mouseleave", () => {
+  document.addEventListener("mouseleave", () => {
     mouse.x = -9999;
     mouse.y = -9999;
   });
