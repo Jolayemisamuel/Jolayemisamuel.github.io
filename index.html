@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jolayemi Samuel — Application Security Engineer</title>
-  <meta name="description" content="Jolayemi Samuel — Application Security Engineer, DevSecOps practitioner, and Software Developer based in Nigeria." />
+  <meta name="description" content="Jolayemi Samuel — Application Security Engineer, DevSecOps practitioner, and Full-Stack Software Developer based in Nigeria." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,46 +18,44 @@
   </script>
 </head>
 <body>
-  <!-- Subtle Telemetry Strip -->
-  <div class="telemetry-strip">
-    <div class="container telemetry-inner">
-      <span class="tele-item"><span class="live-led"></span>STATUS: ACTIVE // APPSEC ENGINEER</span>
-      <span class="tele-item hide-sm">LOC: NIGERIA (UTC+1)</span>
-      <span class="tele-item">PROTOCOL: TLS 1.3 · ZERO-TRUST MINDSET</span>
-    </div>
-  </div>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <!-- Subtle Noise Grain Overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
 
-  <!-- Top Nav -->
-  <header class="topbar">
-    <div class="container topbar-inner">
+  <!-- Floating Glass Navigation -->
+  <header class="nav-shell" id="nav-shell">
+    <div class="nav-bar">
       <a href="#top" class="brand">
-        <span class="brand-shield" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L20 5.5V11.5C20 16.8 16.5 20.8 12 22C7.5 20.8 4 16.8 4 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M8.5 12.2L10.8 14.5L15.8 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L20 5.5V11.5C20 16.8 16.5 20.8 12 22C7.5 20.8 4 16.8 4 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M8.5 12.2L10.8 14.5L15.8 9.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
-        <span class="brand-name">JOLAYEMI<span class="brand-accent">_SAMUEL</span></span>
+        <span class="brand-text">Jolayemi Samuel</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#sdlc">01.SDLC</a>
-        <a href="#projects">02.DOSSIERS</a>
-        <a href="#stack">03.ARSENAL</a>
-        <a href="#contact">04.COMMS</a>
+        <a href="#inspector" data-section="inspector">Code Audit</a>
+        <a href="#sdlc" data-section="sdlc">SDLC</a>
+        <a href="#projects" data-section="projects">Dossiers</a>
+        <a href="#arsenal" data-section="arsenal">Arsenal</a>
+        <a href="#contact" data-section="contact">Contact</a>
       </nav>
 
-      <div class="topbar-actions">
-        <button id="cmd-open" class="cmd-trigger" type="button" aria-label="Open command launcher">
-          <span>CMD</span>
+      <div class="nav-right">
+        <span class="live-clock hide-md" id="live-clock" title="Local time in Nigeria (WAT / UTC+1)">WAT --:--:--</span>
+        <button id="cmd-open" class="cmd-btn" type="button" aria-label="Open command launcher">
+          <span>Command</span>
           <kbd>⌘K</kbd>
         </button>
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle theme">
-          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle Light/Dark theme">
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
@@ -65,384 +63,284 @@
     </div>
   </header>
 
-  <main id="top" class="container">
-    <!-- Tactical Bento Hero -->
-    <section class="hero-bento">
-      <!-- Left Primary Dossier Card -->
-      <div class="sec-card hero-main bracketed spotlight">
-        <div class="card-meta">
-          <span class="sec-tag">[ OPERATOR PROFILE ]</span>
-          <span class="sec-id">ID: JS-APPSEC-01</span>
+  <!-- Full-Bleed Interactive Hero -->
+  <section id="top" class="hero-stage">
+    <canvas id="mesh-canvas" class="mesh-canvas" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="container hero-layout">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot"></span>
+          <span>APPLICATION SECURITY ENGINEER · DEVSECOPS · NIGERIA</span>
         </div>
 
-        <h1>
-          Break assumptions.<br />
-          <span class="accent-heading">Harden production.</span>
+        <h1 class="hero-title">
+          Think like an<br />
+          attacker. <span class="title-accent">Ship like<br />an engineer.</span>
         </h1>
 
-        <p class="hero-copy">
-          I'm <strong>Jolayemi Samuel</strong> — an <strong>Application Security Engineer</strong>, Software Developer, and DevOps Evangelist based in Nigeria. Having built full-stack and enterprise systems myself, I embed practical security across architecture, code review, and CI/CD pipelines so engineering teams ship fast without shipping critical risk.
+        <p class="hero-desc">
+          I'm <strong>Jolayemi Samuel</strong> — an Application Security Engineer &amp; Full-Stack Software Developer. I partner with engineering teams to uncover architectural risk, automate high-signal CI/CD security gates, and harden production software from the inside out.
         </p>
 
-        <!-- Security Controls Matrix Strip -->
-        <div class="controls-strip" aria-label="Core security domains">
-          <div class="ctrl-chip"><span class="ctrl-dot ok"></span>THREAT MODELING</div>
-          <div class="ctrl-chip"><span class="ctrl-dot ok"></span>SAST / DAST / SCA</div>
-          <div class="ctrl-chip"><span class="ctrl-dot ok"></span>CI/CD GUARDRAILS</div>
-          <div class="ctrl-chip"><span class="ctrl-dot warn"></span>AI PENTESTING R&amp;D</div>
+        <div class="hero-actions">
+          <a href="#inspector" class="btn btn-primary">
+            <span>Inspect Live Code Audit</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="#projects" class="btn btn-glass">View Project Dossiers</a>
+          <button id="copy-email-hero" class="btn btn-ghost" type="button" data-email="sjolayemi@gmail.com">sjolayemi@gmail.com</button>
         </div>
 
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">Inspect Dossiers</a>
-          <a href="mailto:sjolayemi@gmail.com" class="btn btn-secondary">sjolayemi@gmail.com</a>
-          <button id="copy-email-hero" class="btn btn-ghost" type="button" data-email="sjolayemi@gmail.com">Copy Email</button>
+        <div class="hero-telemetry">
+          <div class="tele-stat">
+            <span class="tele-k">PRIMARY DOMAIN</span>
+            <span class="tele-v">AppSec &amp; Threat Modeling</span>
+          </div>
+          <div class="tele-stat">
+            <span class="tele-k">ENGINEERING ROOTS</span>
+            <span class="tele-v">C#/.NET · Node.js · Python</span>
+          </div>
+          <div class="tele-stat">
+            <span class="tele-k">ACTIVE R&amp;D</span>
+            <span class="tele-v">AI-Assisted Pentesting</span>
+          </div>
         </div>
       </div>
 
-      <!-- Right Interactive AppSec Console + Identity -->
-      <div class="hero-side">
-        <!-- Interactive AppSec Console -->
-        <div class="sec-card console-card bracketed">
-          <div class="console-header">
-            <span class="console-title">APPSEC_CONSOLE // INTERACTIVE</span>
-            <span class="console-status">READY</span>
+      <!-- Right Interactive Operator Console -->
+      <div class="hero-right">
+        <div class="console-frame">
+          <div class="console-top">
+            <div class="console-id">
+              <span class="led"></span>
+              <span>APPSEC_SHELL // v2.4</span>
+            </div>
+            <span class="console-badge">INTERACTIVE</span>
           </div>
 
-          <div class="console-output" id="console-output" aria-live="polite">
-            <div class="log-line muted">Type a command or click a shortcut below. Try: <span class="hl">whoami</span>, <span class="hl">stack</span>, <span class="hl">scan</span>, <span class="hl">contact</span></div>
-            <div class="log-line"><span class="prompt">sec@jolayemi:~$</span> whoami</div>
-            <div class="log-block">
-              <div><span class="k">OPERATOR</span>  Jolayemi Samuel (@Jolayemisamuel)</div>
-              <div><span class="k">ROLE</span>      Application Security Engineer · DevSecOps</div>
-              <div><span class="k">STACK</span>     C#/.NET · Node.js · Python · Go · Docker</div>
-              <div><span class="k">MISSION</span>   Make the secure path the default path.</div>
+          <div class="console-screen" id="console-output" aria-live="polite">
+            <div class="c-muted">Interactive operator shell ready. Click a command or type <span class="c-em">help</span>.</div>
+            <div class="c-cmd"><span class="c-prompt">sec@jolayemi:~$</span> whoami</div>
+            <div class="c-block">
+              <div><span class="c-key">OPERATOR</span>  Jolayemi Samuel (@Jolayemisamuel)</div>
+              <div><span class="c-key">ROLE</span>      Application Security Engineer</div>
+              <div><span class="c-key">FOCUS</span>     Secure SDLC · SAST/DAST · Code Audits</div>
+              <div><span class="c-key">STATUS</span>    Open to AppSec &amp; DevSecOps impact</div>
             </div>
           </div>
 
-          <div class="console-shortcuts">
+          <div class="console-chips">
             <button type="button" data-cmd="whoami">whoami</button>
+            <button type="button" data-cmd="audit">audit</button>
             <button type="button" data-cmd="stack">stack</button>
-            <button type="button" data-cmd="scan">scan</button>
             <button type="button" data-cmd="contact">contact</button>
             <button type="button" data-cmd="clear">clear</button>
           </div>
 
-          <form class="console-input-row" id="console-form">
-            <span class="prompt">sec@jolayemi:~$</span>
-            <input id="console-input" type="text" placeholder="enter command (help)..." autocomplete="off" spellcheck="false" />
+          <form class="console-form" id="console-form">
+            <span class="c-prompt">sec@jolayemi:~$</span>
+            <input id="console-input" type="text" placeholder="type command..." autocomplete="off" spellcheck="false" />
           </form>
         </div>
 
-        <!-- Quick Social / Comms Strip -->
-        <div class="sec-card comms-strip spotlight">
-          <div class="comms-meta">
-            <span class="sec-tag">VERIFIED CHANNELS</span>
+        <div class="channel-strip">
+          <a href="https://github.com/Jolayemisamuel" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/jolayemi-samuel-adewunmi-b06bb3125/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://twitter.com/Samuelson_A" target="_blank" rel="noopener noreferrer">X (@Samuelson_A) ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Section 01: Interactive Break -> Fix Code Audit -->
+    <section id="inspector" class="section reveal">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">01 // LIVE CODE AUDIT</span>
+          <h2>How I Read &amp; Harden Code</h2>
+        </div>
+        <p class="sec-sub">Toggle between vulnerable and hardened implementations to see how I eliminate entire vulnerability classes.</p>
+      </div>
+
+      <div class="audit-shell">
+        <div class="audit-toolbar">
+          <div class="audit-cases" role="tablist" aria-label="Vulnerability scenarios">
+            <button class="case-tab active" data-case="idor" type="button" role="tab">Broken AuthZ (IDOR)</button>
+            <button class="case-tab" data-case="sqli" type="button" role="tab">SQL Injection</button>
+            <button class="case-tab" data-case="cicd" type="button" role="tab">CI/CD Hardening</button>
           </div>
-          <div class="comms-links">
-            <a href="https://github.com/Jolayemisamuel" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/jolayemi-samuel-adewunmi-b06bb3125/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href="https://twitter.com/Samuelson_A" target="_blank" rel="noopener noreferrer">X (@Samuelson_A) ↗</a>
+
+          <div class="mode-switch" role="group" aria-label="Code state toggle">
+            <button class="mode-btn active vuln" data-mode="vulnerable" type="button">● Vulnerable</button>
+            <button class="mode-btn safe" data-mode="hardened" type="button">● Hardened</button>
+          </div>
+        </div>
+
+        <div class="audit-grid">
+          <div class="code-pane">
+            <div class="code-bar">
+              <span class="code-file" id="audit-file">Controllers/BookingController.cs</span>
+              <span class="code-pill vuln" id="audit-pill">HIGH RISK · CWE-639</span>
+            </div>
+            <pre class="code-body" id="audit-code"></pre>
+          </div>
+
+          <div class="audit-notes">
+            <span class="notes-label" id="audit-label">FINDING ANALYSIS</span>
+            <h3 id="audit-title">Direct Object Reference Without Ownership Check</h3>
+            <p id="audit-summary"></p>
+
+            <div class="notes-box">
+              <span class="notes-mini">REMEDIATION CHECKLIST</span>
+              <ul id="audit-checklist"></ul>
+            </div>
+
+            <div class="notes-footer">
+              <span class="mono-tag" id="audit-cwe">CWE-639</span>
+              <span class="mono-tag" id="audit-owasp">OWASP A01:2021</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 01. Interactive Secure SDLC Pipeline -->
-    <section id="sdlc" class="section">
-      <div class="section-header">
+    <!-- Section 02: Interactive Secure SDLC Control Gates -->
+    <section id="sdlc" class="section reveal">
+      <div class="sec-head">
         <div>
-          <span class="eyebrow">01 // SECURITY OPERATIONS</span>
-          <h2>Secure SDLC Control Gates</h2>
+          <span class="eyebrow">02 // SECURE SDLC</span>
+          <h2>Defense-in-Depth Control Gates</h2>
         </div>
-        <p class="section-sub">Inspect how security controls are enforced from design through production.</p>
+        <p class="sec-sub">Security built into every phase of delivery — tuned for high signal and developer velocity.</p>
       </div>
 
-      <div class="sec-card sdlc-shell bracketed">
-        <div class="sdlc-tabs" role="tablist" aria-label="Secure SDLC control gates">
-          <button class="sdlc-tab active" data-stage="design" type="button" role="tab" aria-selected="true">
-            <span class="gate-id">GATE_01</span>
-            <span class="gate-title">Threat Modeling</span>
+      <div class="sdlc-container">
+        <div class="sdlc-rail" role="tablist" aria-label="Secure SDLC stages">
+          <button class="rail-step active" data-stage="design" type="button">
+            <span class="rail-num">01</span>
+            <span class="rail-name">Threat Modeling</span>
+            <span class="rail-sub">Architecture &amp; STRIDE</span>
           </button>
-          <button class="sdlc-tab" data-stage="code" type="button" role="tab" aria-selected="false">
-            <span class="gate-id">GATE_02</span>
-            <span class="gate-title">Secure Code Audit</span>
+          <button class="rail-step" data-stage="code" type="button">
+            <span class="rail-num">02</span>
+            <span class="rail-name">Secure Code Audit</span>
+            <span class="rail-sub">PR Reviews &amp; Semgrep</span>
           </button>
-          <button class="sdlc-tab" data-stage="cicd" type="button" role="tab" aria-selected="false">
-            <span class="gate-id">GATE_03</span>
-            <span class="gate-title">CI/CD &amp; Containers</span>
+          <button class="rail-step" data-stage="cicd" type="button">
+            <span class="rail-num">03</span>
+            <span class="rail-name">CI/CD &amp; Containers</span>
+            <span class="rail-sub">SAST · SCA · Trivy</span>
           </button>
-          <button class="sdlc-tab" data-stage="triage" type="button" role="tab" aria-selected="false">
-            <span class="gate-id">GATE_04</span>
-            <span class="gate-title">Pentest &amp; Triage</span>
+          <button class="rail-step" data-stage="triage" type="button">
+            <span class="rail-num">04</span>
+            <span class="rail-name">Pentest &amp; Triage</span>
+            <span class="rail-sub">Burp · Risk · AI R&amp;D</span>
           </button>
         </div>
 
-        <div class="sdlc-panel" id="sdlc-panel">
-          <div class="sdlc-content">
-            <div class="sdlc-badges">
-              <span class="sev-badge ok" id="sdlc-type">PREVENTIVE</span>
-              <span class="sev-badge" id="sdlc-phase">PHASE: ARCHITECTURE</span>
+        <div class="sdlc-detail">
+          <div class="sdlc-detail-main">
+            <div class="sdlc-tags-top">
+              <span class="tag-pill em" id="sdlc-type">PREVENTIVE</span>
+              <span class="tag-pill" id="sdlc-phase">PHASE: ARCHITECTURE</span>
             </div>
             <h3 id="sdlc-heading">Threat Modeling &amp; Architecture Review</h3>
-            <p id="sdlc-desc">
-              Mapping trust boundaries, authentication surfaces, and data-flow risks before implementation begins — eliminating systemic flaws while changes are still cheap.
-            </p>
-            <ul class="sdlc-list" id="sdlc-list">
-              <li>STRIDE threat modeling across APIs, auth flows, and multi-tenant boundaries</li>
-              <li>Access-control matrix validation and third-party integration risk reviews</li>
-              <li>Pragmatic security acceptance criteria written in developer language</li>
-            </ul>
+            <p id="sdlc-desc"></p>
+            <ul class="sdlc-points" id="sdlc-list"></ul>
           </div>
 
-          <div class="sdlc-aside">
-            <span class="aside-label">ACTIVE CONTROLS</span>
-            <div class="aside-tags" id="sdlc-tags">
-              <span>STRIDE</span>
-              <span>OWASP ASVS</span>
-              <span>AuthZ Matrix</span>
-              <span>Data Flow Audit</span>
-            </div>
+          <div class="sdlc-detail-side">
+            <span class="side-k">ACTIVE CONTROLS &amp; ARTIFACTS</span>
+            <div class="side-chips" id="sdlc-tags"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 02. Project Dossiers -->
-    <section id="projects" class="section">
-      <div class="section-header row-between">
+    <!-- Section 03: Project Dossiers + Slide-Over Drawer -->
+    <section id="projects" class="section reveal">
+      <div class="sec-head row-between">
         <div>
-          <span class="eyebrow">02 // CASE FILES &amp; RADAR</span>
-          <h2>Engineering Builds &amp; Security Tooling</h2>
+          <span class="eyebrow">03 // CASE FILES &amp; SECURITY RADAR</span>
+          <h2>Selected Projects</h2>
         </div>
 
-        <div class="filter-group" role="tablist" aria-label="Filter projects">
-          <button class="filter-pill active" data-filter="all" type="button">ALL</button>
-          <button class="filter-pill" data-filter="systems" type="button">ENTERPRISE / .NET</button>
-          <button class="filter-pill" data-filter="web" type="button">WEB &amp; APIS</button>
-          <button class="filter-pill" data-filter="security" type="button">SECURITY RADAR</button>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="security" type="button">Security Radar</button>
+          <button class="filter-btn" data-filter="systems" type="button">Enterprise / .NET</button>
+          <button class="filter-btn" data-filter="web" type="button">Web &amp; APIs</button>
         </div>
       </div>
 
-      <div class="projects-bento">
-        <!-- Featured Security Card -->
-        <article class="sec-card project-card featured bracketed spotlight" data-category="security">
-          <div class="project-visual">
-            <svg viewBox="0 0 380 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <line x1="16" y1="60" x2="150" y2="60" stroke="#10b981" stroke-opacity="0.2" stroke-dasharray="3 3"/>
-              <line x1="84" y1="12" x2="84" y2="108" stroke="#10b981" stroke-opacity="0.2" stroke-dasharray="3 3"/>
-              <circle cx="84" cy="60" r="38" stroke="#10b981" stroke-opacity="0.35"/>
-              <circle cx="84" cy="60" r="22" fill="#10b981" fill-opacity="0.1" stroke="#10b981" stroke-opacity="0.55"/>
-              <circle cx="84" cy="60" r="4.5" fill="#10b981"/>
-              <circle cx="106" cy="44" r="3.5" fill="#f59e0b"/>
-              <rect x="166" y="20" width="194" height="22" rx="4" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.14"/>
-              <rect x="166" y="50" width="194" height="22" rx="4" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.4"/>
-              <rect x="166" y="80" width="142" height="22" rx="4" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-opacity="0.4"/>
-            </svg>
-          </div>
-          <div class="project-body">
-            <div class="project-meta-row">
-              <span class="case-id warn">RADAR-01 // AI PENTESTING</span>
-              <a href="https://github.com/Jolayemisamuel/ARTEX" target="_blank" rel="noopener noreferrer" class="ext-link">REPO ↗</a>
-            </div>
-            <h3>ARTEX — Autonomous Penetration Testing</h3>
-            <p>Actively exploring self-hosted, model-agnostic AI autonomous penetration testing workflows that generate evidence-backed vulnerability findings.</p>
-            <div class="tech-tags">
-              <span>Go</span><span>AppSec</span><span>AI Security</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Featured Enterprise Card -->
-        <article class="sec-card project-card featured bracketed spotlight" data-category="systems">
-          <div class="project-visual">
-            <svg viewBox="0 0 380 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="20" y="18" width="96" height="84" rx="6" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.16"/>
-              <rect x="142" y="18" width="96" height="36" rx="6" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-opacity="0.45"/>
-              <rect x="142" y="66" width="96" height="36" rx="6" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.16"/>
-              <rect x="264" y="18" width="96" height="84" rx="6" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.16"/>
-              <line x1="116" y1="36" x2="142" y2="36" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.5"/>
-              <line x1="238" y1="36" x2="264" y2="36" stroke="#10b981" stroke-opacity="0.6" stroke-width="1.5"/>
-              <line x1="116" y1="84" x2="142" y2="84" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
-              <line x1="238" y1="84" x2="264" y2="84" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
-            </svg>
-          </div>
-          <div class="project-body">
-            <div class="project-meta-row">
-              <span class="case-id">CASE-01 // ENTERPRISE ERP</span>
-              <a href="https://github.com/Jolayemisamuel/Kandha" target="_blank" rel="noopener noreferrer" class="ext-link">REPO ↗</a>
-            </div>
-            <h3>Kandha — Hotel ERP System</h3>
-            <p>Full-featured Hotel Enterprise Resource Planning system engineered in C# and ASP.NET MVC for reservations, operations, and internal hospitality workflows.</p>
-            <div class="tech-tags">
-              <span>C#</span><span>ASP.NET MVC</span><span>ERP</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Standard Dossier Cards -->
-        <article class="sec-card project-card spotlight" data-category="systems">
-          <div class="project-body">
-            <div class="project-meta-row">
-              <span class="case-id">CASE-02 // PROPTECH</span>
-              <a href="https://github.com/Jolayemisamuel/ECHO--Tenancy-Management-Information-Systems" target="_blank" rel="noopener noreferrer" class="ext-link">REPO ↗</a>
-            </div>
-            <h3>ECHO Tenancy MIS</h3>
-            <p>Capstone Tenancy Management Information System built to digitize tenant records, leases, and property administration.</p>
-            <div class="tech-tags">
-              <span>C#</span><span>.NET</span><span>PropTech</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="sec-card project-card spotlight" data-category="web">
-          <div class="project-body">
-            <div class="project-meta-row">
-              <span class="case-id">CASE-03 // API SERVICE</span>
-              <a href="https://github.com/Jolayemisamuel/todoListApi" target="_blank" rel="noopener noreferrer" class="ext-link">REPO ↗</a>
-            </div>
-            <h3>todoListApi — Node.js REST API</h3>
-            <p>Modular RESTful API built with Node.js featuring custom middleware, structured routing, and clean request validation.</p>
-            <div class="tech-tags">
-              <span>JavaScript</span><span>Node.js</span><span>REST</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="sec-card project-card spotlight" data-category="security">
-          <div class="project-body">
-            <div class="project-meta-row">
-              <span class="case-id warn">RADAR-02 // OSINT &amp; MCP</span>
-              <a href="https://github.com/Jolayemisamuel/Shadowbroker" target="_blank" rel="noopener noreferrer" class="ext-link">REPO ↗</a>
-            </div>
-            <h3>Shadowbroker &amp; Repowise</h3>
-            <p>Exploring open-source intelligence workspaces with AI agent hooks alongside MCP-powered codebase health and architectural analytics.</p>
-            <div class="tech-tags">
-              <span>Python</span><span>OSINT</span><span>MCP</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="sec-card project-card spotlight" data-category="web">
-          <div class="project-body">
-            <div class="project-meta-row">
-              <span class="case-id">CASE-04 // CLOUD APP</span>
-              <a href="https://github.com/Jolayemisamuel/CA-Paperless-Office-LHS" target="_blank" rel="noopener noreferrer" class="ext-link">REPO ↗</a>
-            </div>
-            <h3>CA Paperless Office</h3>
-            <p>Cloud-oriented paperless office application built to modernize document workflows and eliminate manual paperwork.</p>
-            <div class="tech-tags">
-              <span>JavaScript</span><span>Cloud Apps</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="sec-card project-card spotlight" data-category="systems">
-          <div class="project-body">
-            <div class="project-meta-row">
-              <span class="case-id">CASE-05 // ENTERPRISE</span>
-              <a href="https://github.com/Jolayemisamuel/ApartmentSys" target="_blank" rel="noopener noreferrer" class="ext-link">REPO ↗</a>
-            </div>
-            <h3>ApartmentSys &amp; Ragelis CMS</h3>
-            <p>Apartment property management and call management platforms engineered in C# for structured operational tracking.</p>
-            <div class="tech-tags">
-              <span>C#</span><span>.NET</span><span>CMS</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="sec-card project-card spotlight" data-category="web">
-          <div class="project-body">
-            <div class="project-meta-row">
-              <span class="case-id">CASE-06 // OPEN SOURCE</span>
-              <a href="https://github.com/Jolayemisamuel/homemate" target="_blank" rel="noopener noreferrer" class="ext-link">REPO ↗</a>
-            </div>
-            <h3>Homemate</h3>
-            <p>Open-source tenancy management platform written in Ruby focused on simplifying landlord-tenant coordination.</p>
-            <div class="tech-tags">
-              <span>Ruby</span><span>Open Source</span>
-            </div>
-          </div>
-        </article>
-      </div>
+      <div class="dossier-grid" id="dossier-grid"></div>
     </section>
 
-    <!-- 03. Security Arsenal -->
-    <section id="stack" class="section">
-      <div class="section-header">
+    <!-- Section 04: Technical Arsenal -->
+    <section id="arsenal" class="section reveal">
+      <div class="sec-head">
         <div>
-          <span class="eyebrow">03 // TECHNICAL ARSENAL</span>
-          <h2>AppSec, DevSecOps &amp; Engineering</h2>
+          <span class="eyebrow">04 // TECHNICAL ARSENAL</span>
+          <h2>AppSec, DevSecOps &amp; Engineering Stack</h2>
         </div>
       </div>
 
-      <div class="toolbox-grid">
-        <div class="sec-card tool-card spotlight">
-          <div class="tool-head">
+      <div class="arsenal-grid">
+        <div class="arsenal-card spotlight">
+          <div class="arsenal-top">
             <h3>Application Security</h3>
-            <span class="tool-code">SEC_01</span>
+            <span class="arsenal-id">SEC_01</span>
           </div>
-          <div class="tool-chips">
-            <span>Threat Modeling</span>
-            <span>OWASP Top 10 / ASVS</span>
-            <span>Burp Suite</span>
-            <span>Semgrep</span>
-            <span>Trivy</span>
-            <span>SAST / DAST / SCA</span>
+          <p class="arsenal-desc">Manual &amp; automated security testing, architecture threat modeling, and root-cause remediation.</p>
+          <div class="arsenal-pills">
+            <span>Threat Modeling</span><span>OWASP Top 10 / ASVS</span><span>Burp Suite</span><span>Semgrep</span><span>Trivy</span><span>SAST / DAST / SCA</span>
           </div>
         </div>
 
-        <div class="sec-card tool-card spotlight">
-          <div class="tool-head">
-            <h3>DevSecOps &amp; Infra</h3>
-            <span class="tool-code">OPS_02</span>
+        <div class="arsenal-card spotlight">
+          <div class="arsenal-top">
+            <h3>DevSecOps &amp; Cloud</h3>
+            <span class="arsenal-id">OPS_02</span>
           </div>
-          <div class="tool-chips">
-            <span>GitHub Actions</span>
-            <span>Docker Hardening</span>
-            <span>Linux</span>
-            <span>CI/CD Security Gates</span>
-            <span>Secret Scanning</span>
+          <p class="arsenal-desc">Hardening build pipelines, containers, and deployment workflows without slowing release cadence.</p>
+          <div class="arsenal-pills">
+            <span>GitHub Actions</span><span>Docker Hardening</span><span>Linux</span><span>CI/CD Security Gates</span><span>Secret Scanning</span><span>Least Privilege</span>
           </div>
         </div>
 
-        <div class="sec-card tool-card spotlight">
-          <div class="tool-head">
-            <h3>Languages &amp; Systems</h3>
-            <span class="tool-code">ENG_03</span>
+        <div class="arsenal-card spotlight">
+          <div class="arsenal-top">
+            <h3>Software Engineering</h3>
+            <span class="arsenal-id">ENG_03</span>
           </div>
-          <div class="tool-chips">
-            <span>C# / .NET</span>
-            <span>ASP.NET MVC</span>
-            <span>TypeScript</span>
-            <span>JavaScript</span>
-            <span>Node.js</span>
-            <span>Python</span>
-            <span>Go</span>
-            <span>React</span>
-            <span>PHP / Laravel</span>
-            <span>MySQL</span>
+          <p class="arsenal-desc">Full-stack &amp; enterprise engineering roots that make security reviews practical and idiomatic.</p>
+          <div class="arsenal-pills">
+            <span>C# / .NET</span><span>ASP.NET MVC</span><span>TypeScript</span><span>JavaScript</span><span>Node.js</span><span>Python</span><span>Go</span><span>React</span><span>PHP / Laravel</span><span>MySQL</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 04. Comms / Contact -->
-    <section id="contact" class="section">
-      <div class="sec-card contact-banner bracketed spotlight">
-        <div class="contact-left">
-          <span class="eyebrow">04 // OPEN CHANNEL</span>
-          <h2>Looking for an AppSec Engineer who builds?</h2>
+    <!-- Section 05: Contact -->
+    <section id="contact" class="section reveal">
+      <div class="contact-panel spotlight">
+        <div class="contact-copy">
+          <span class="eyebrow">05 // OPEN CHANNEL</span>
+          <h2>Let's harden what you're building.</h2>
           <p>
-            Available for Application Security engineering roles, DevSecOps pipeline hardening, security architecture reviews, and open-source collaboration.
+            Available for Application Security Engineer roles, DevSecOps pipeline architecture, code security reviews, and open-source collaboration.
           </p>
         </div>
 
-        <div class="contact-right">
-          <a href="mailto:sjolayemi@gmail.com" class="btn btn-primary btn-lg">sjolayemi@gmail.com</a>
-          <div class="contact-secondary">
-            <button id="copy-email" class="btn btn-secondary" type="button" data-email="sjolayemi@gmail.com">Copy Email</button>
-            <a href="https://www.linkedin.com/in/jolayemi-samuel-adewunmi-b06bb3125/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn ↗</a>
-            <a href="https://github.com/Jolayemisamuel" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub ↗</a>
+        <div class="contact-cta">
+          <a href="mailto:sjolayemi@gmail.com" class="btn btn-primary btn-lg">sjolayemi@gmail.com →</a>
+          <div class="contact-row">
+            <button id="copy-email" class="btn btn-glass" type="button" data-email="sjolayemi@gmail.com">Copy Email</button>
+            <a href="https://www.linkedin.com/in/jolayemi-samuel-adewunmi-b06bb3125/" target="_blank" rel="noopener noreferrer" class="btn btn-glass">LinkedIn ↗</a>
+            <a href="https://github.com/Jolayemisamuel" target="_blank" rel="noopener noreferrer" class="btn btn-glass">GitHub ↗</a>
           </div>
         </div>
       </div>
@@ -451,7 +349,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span class="mono">© <span id="year"></span> JOLAYEMI SAMUEL // APPLICATION SECURITY ENGINEER</span>
+      <span class="mono-footer">© <span id="year"></span> JOLAYEMI SAMUEL // APPLICATION SECURITY ENGINEER</span>
       <div class="footer-links">
         <a href="https://github.com/Jolayemisamuel" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/jolayemi-samuel-adewunmi-b06bb3125/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -460,13 +358,45 @@
     </div>
   </footer>
 
+  <!-- Slide-Over Project Dossier Drawer -->
+  <aside id="dossier-drawer" class="drawer" hidden aria-hidden="true">
+    <div class="drawer-backdrop" data-drawer-close></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-top">
+        <span class="drawer-id" id="drawer-id">CASE-01</span>
+        <button class="icon-btn" type="button" data-drawer-close aria-label="Close dossier">✕</button>
+      </div>
+      <h2 id="drawer-title"></h2>
+      <p class="drawer-summary" id="drawer-summary"></p>
+
+      <div class="drawer-section">
+        <span class="drawer-k">ARCHITECTURE &amp; SCOPE</span>
+        <ul id="drawer-highlights"></ul>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-k">APPSEC LENS</span>
+        <p class="drawer-sec-note" id="drawer-security"></p>
+      </div>
+
+      <div class="drawer-section">
+        <span class="drawer-k">STACK</span>
+        <div class="drawer-tags" id="drawer-tags"></div>
+      </div>
+
+      <div class="drawer-actions">
+        <a id="drawer-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">Open Repository on GitHub ↗</a>
+      </div>
+    </div>
+  </aside>
+
   <!-- Command Palette Modal -->
   <div id="cmd-modal" class="cmd-modal" hidden aria-hidden="true">
     <div class="cmd-backdrop" data-close></div>
-    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick command launcher">
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
       <div class="cmd-input-wrap">
-        <span class="prompt">&gt;</span>
-        <input id="cmd-input" type="text" placeholder="Jump to section, run scan, copy email..." autocomplete="off" />
+        <span class="c-prompt">&gt;</span>
+        <input id="cmd-input" type="text" placeholder="Jump to section, toggle code audit, copy email..." autocomplete="off" />
         <kbd>ESC</kbd>
       </div>
       <div id="cmd-list" class="cmd-list"></div>
