@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jolayemi Samuel — Application Security Engineer &amp; Software Developer</title>
+  <meta name="description" content="Portfolio of Jolayemi Samuel — Application Security Engineer, Software Developer, and DevOps Evangelist based in Nigeria." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L20 5.5V11.5C20 16.8 16.5 20.8 12 22C7.5 20.8 4 16.8 4 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M8.5 12.2L10.8 14.5L15.8 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Jolayemi<span class="accent">.</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#focus">Focus</a>
+        <a href="#projects">Projects</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="#contact" class="btn btn-sm btn-primary">Let's Talk</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Application Security Engineer · Nigeria</span>
+          </div>
+
+          <h1>
+            Securing software from <span class="gradient-text">architecture to production.</span>
+          </h1>
+
+          <p class="hero-lead">
+            I'm <strong>Jolayemi Samuel</strong> — an Application Security Engineer, Software Developer, and DevOps Evangelist. I combine hands-on full-stack engineering with practical DevSecOps so teams ship resilient software fast.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="https://github.com/Jolayemisamuel" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Profile</a>
+            <a href="https://www.linkedin.com/in/jolayemi-samuel-adewunmi-b06bb3125/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-label">Primary Role</span>
+              <span class="metric-value">AppSec &amp; DevSecOps</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Engineering Roots</span>
+              <span class="metric-value">.NET · Node.js · Python</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Current Radar</span>
+              <span class="metric-value">AI-Assisted Security</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terminal Card -->
+        <div class="terminal-card reveal" aria-label="Developer profile summary">
+          <div class="terminal-bar">
+            <div class="terminal-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="terminal-title">samuel@appsec:~$</span>
+          </div>
+          <div class="terminal-body">
+            <p class="cmd"><span class="prompt">$</span> whoami --profile</p>
+            <div class="kv-list">
+              <div><span class="k">name:</span> <span class="v">"Jolayemi Samuel"</span></div>
+              <div><span class="k">role:</span> <span class="v">"Application Security Engineer"</span></div>
+              <div><span class="k">approach:</span> <span class="v">"Builder-first, secure by design"</span></div>
+              <div><span class="k">appsec:</span> <span class="v accent-indigo">[ThreatModel, SAST/DAST, SCA]</span></div>
+              <div><span class="k">devsecops:</span> <span class="v accent-emerald">[CI/CD Gates, Docker, Linux]</span></div>
+              <div><span class="k">languages:</span> <span class="v">[C#, TypeScript, Python, Go, PHP]</span></div>
+              <div><span class="k">location:</span> <span class="v accent-emerald">"Nigeria"</span></div>
+            </div>
+            <p class="cmd cmd-live"><span class="prompt">$</span> <span id="typed-command"></span><span class="cursor" aria-hidden="true"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">About Me</span>
+          <h2>Security engineered from a developer's perspective.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>
+              Having grown from building full-stack web applications and enterprise management platforms into <strong>Application Security</strong>, I understand the realities engineering teams face when shipping under deadlines.
+            </p>
+            <p>
+              My focus is bridging the gap between security and development — making the secure path the easiest path. From early threat modeling and architecture reviews to automated CI/CD security guardrails and practical vulnerability remediation, I help teams prevent entire classes of bugs rather than chasing symptoms.
+            </p>
+          </div>
+
+          <div class="about-highlights reveal">
+            <div class="highlight-item">
+              <span class="highlight-num">01</span>
+              <div>
+                <h3>End-to-End Secure SDLC</h3>
+                <p>Threat modeling, design reviews, and hands-on code reviews across web apps, APIs, and enterprise backends.</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-num">02</span>
+              <div>
+                <h3>High-Signal DevSecOps</h3>
+                <p>Embedding SAST, DAST, SCA, and secret scanning into CI/CD pipelines with actionable developer feedback.</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-num">03</span>
+              <div>
+                <h3>AI-Assisted AppSec &amp; Tooling</h3>
+                <p>Exploring autonomous pentesting workflows, OSINT platforms, and LLM-powered codebase intelligence.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Pillars -->
+    <section id="focus" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Core Focus</span>
+          <h2>Where I deliver the most impact.</h2>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal">
+            <div class="pillar-icon cyan">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                <path d="M12 2L20 5.5V11.5C20 16.8 16.5 20.8 12 22C7.5 20.8 4 16.8 4 11.5V5.5L12 2Z"/>
+                <path d="M8.5 12.2L10.8 14.5L15.8 9.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Application Security</h3>
+            <p>Threat modeling, OWASP security testing, vulnerability triage, and developer-first remediation guidance across modern web and API surfaces.</p>
+            <span class="pillar-tags">OWASP · SAST / DAST · SCA · Code Review</span>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-icon emerald">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="11" width="14" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                <circle cx="12" cy="16" r="1"/>
+              </svg>
+            </div>
+            <h3>DevSecOps &amp; Automation</h3>
+            <p>Integrating automated security gates directly into GitHub Actions, containers, and cloud delivery pipelines without creating friction for teams.</p>
+            <span class="pillar-tags">CI/CD Gates · Docker · Secrets · Hardening</span>
+          </article>
+
+          <article class="pillar-card reveal">
+            <div class="pillar-icon indigo">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+            <h3>Full-Stack &amp; AI Security</h3>
+            <p>Building enterprise management systems and REST APIs while actively exploring autonomous penetration testing, OSINT, and codebase intelligence.</p>
+            <span class="pillar-tags">.NET · Node.js · Python · AI Security</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head-row reveal">
+          <div>
+            <span class="eyebrow">Portfolio</span>
+            <h2>Selected Projects &amp; Security Radar</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="enterprise" type="button">Enterprise &amp; .NET</button>
+            <button class="filter-btn" data-filter="web" type="button">Web &amp; Cloud</button>
+            <button class="filter-btn" data-filter="security" type="button">Security &amp; AI Radar</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal" data-category="enterprise">
+            <div class="project-top">
+              <span class="project-badge enterprise">Enterprise ERP</span>
+              <a href="https://github.com/Jolayemisamuel/Kandha" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Kandha on GitHub">GitHub ↗</a>
+            </div>
+            <h3>Kandha — Hotel ERP</h3>
+            <p>Full-featured Hotel Enterprise Resource Planning system built with C# and ASP.NET MVC for hospitality operations, bookings, and management workflows.</p>
+            <div class="tag-row">
+              <span>C#</span><span>ASP.NET MVC</span><span>ERP</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="enterprise">
+            <div class="project-top">
+              <span class="project-badge enterprise">PropTech</span>
+              <a href="https://github.com/Jolayemisamuel/ECHO--Tenancy-Management-Information-Systems" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View ECHO on GitHub">GitHub ↗</a>
+            </div>
+            <h3>ECHO — Tenancy Management</h3>
+            <p>Capstone Tenancy Management Information System designed to digitize tenant records, lease lifecycles, and property administration.</p>
+            <div class="tag-row">
+              <span>C#</span><span>.NET</span><span>PropTech</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="web">
+            <div class="project-top">
+              <span class="project-badge web">Backend API</span>
+              <a href="https://github.com/Jolayemisamuel/todoListApi" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View todoListApi on GitHub">GitHub ↗</a>
+            </div>
+            <h3>todoListApi — Node.js REST API</h3>
+            <p>Modular RESTful API built with Node.js featuring custom middleware, structured routing, and clean request validation patterns.</p>
+            <div class="tag-row">
+              <span>JavaScript</span><span>Node.js</span><span>REST API</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="web">
+            <div class="project-top">
+              <span class="project-badge web">Cloud Workflow</span>
+              <a href="https://github.com/Jolayemisamuel/CA-Paperless-Office-LHS" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View CA Paperless Office on GitHub">GitHub ↗</a>
+            </div>
+            <h3>CA Paperless Office</h3>
+            <p>Cloud-oriented paperless office application designed to modernize document workflows and reduce manual organizational paperwork.</p>
+            <div class="tag-row">
+              <span>JavaScript</span><span>Cloud Apps</span><span>Workflow</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="enterprise">
+            <div class="project-top">
+              <span class="project-badge enterprise">Property &amp; CMS</span>
+              <a href="https://github.com/Jolayemisamuel/ApartmentSys" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View ApartmentSys on GitHub">GitHub ↗</a>
+            </div>
+            <h3>ApartmentSys &amp; Ragelis CMS</h3>
+            <p>Apartment property management and call management platforms engineered in C# for reliable operational record keeping.</p>
+            <div class="tag-row">
+              <span>C#</span><span>.NET</span><span>Enterprise</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="web">
+            <div class="project-top">
+              <span class="project-badge web">Open Source</span>
+              <a href="https://github.com/Jolayemisamuel/homemate" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Homemate on GitHub">GitHub ↗</a>
+            </div>
+            <h3>Homemate</h3>
+            <p>Open-source tenancy management platform written in Ruby focused on simplifying landlord-tenant coordination and documentation.</p>
+            <div class="tag-row">
+              <span>Ruby</span><span>Tenancy</span><span>Open Source</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="security">
+            <div class="project-top">
+              <span class="project-badge security">Security Radar</span>
+              <a href="https://github.com/Jolayemisamuel/ARTEX" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View ARTEX on GitHub">GitHub ↗</a>
+            </div>
+            <h3>ARTEX — AI Pentesting</h3>
+            <p>Tracking and experimenting with self-hosted, model-agnostic AI autonomous penetration testing producing evidence-backed security findings.</p>
+            <div class="tag-row">
+              <span>Go</span><span>AppSec</span><span>AI Security</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="security">
+            <div class="project-top">
+              <span class="project-badge security">OSINT &amp; AI</span>
+              <a href="https://github.com/Jolayemisamuel/Shadowbroker" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View Shadowbroker on GitHub">GitHub ↗</a>
+            </div>
+            <h3>Shadowbroker &amp; Repowise</h3>
+            <p>Exploring open-source intelligence workflows with AI agents alongside automated codebase health, git analytics, and MCP code intelligence.</p>
+            <div class="tag-row">
+              <span>Python</span><span>OSINT</span><span>MCP</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack -->
+    <section id="stack" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Toolbox</span>
+          <h2>AppSec, DevSecOps &amp; Engineering Stack</h2>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-group reveal">
+            <h3>AppSec &amp; DevSecOps</h3>
+            <div class="pill-wrap">
+              <span>OWASP Top 10</span>
+              <span>Threat Modeling</span>
+              <span>Burp Suite</span>
+              <span>Semgrep</span>
+              <span>Trivy</span>
+              <span>SAST / DAST / SCA</span>
+              <span>Docker</span>
+              <span>GitHub Actions</span>
+              <span>Linux</span>
+            </div>
+          </div>
+
+          <div class="stack-group reveal">
+            <h3>Languages</h3>
+            <div class="pill-wrap">
+              <span>C#</span>
+              <span>TypeScript</span>
+              <span>JavaScript</span>
+              <span>Python</span>
+              <span>Go</span>
+              <span>PHP</span>
+              <span>Ruby</span>
+              <span>Java</span>
+            </div>
+          </div>
+
+          <div class="stack-group reveal">
+            <h3>Frameworks &amp; Data</h3>
+            <div class="pill-wrap">
+              <span>ASP.NET MVC / .NET</span>
+              <span>Node.js</span>
+              <span>React</span>
+              <span>Tailwind CSS</span>
+              <span>Laravel</span>
+              <span>MySQL</span>
+              <span>REST APIs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-copy">
+            <span class="eyebrow">Get in Touch</span>
+            <h2>Let's build and secure something great.</h2>
+            <p>
+              Open to Application Security engineering opportunities, DevSecOps collaborations, security reviews, and open-source projects.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a href="mailto:sjolayemi@gmail.com" class="btn btn-primary">Email sjolayemi@gmail.com</a>
+            <button id="copy-email" class="btn btn-secondary" type="button" data-email="sjolayemi@gmail.com">Copy Email</button>
+          </div>
+
+          <div class="social-row">
+            <a href="https://www.linkedin.com/in/jolayemi-samuel-adewunmi-b06bb3125/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/Jolayemisamuel" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://twitter.com/Samuelson_A" target="_blank" rel="noopener noreferrer">X (@Samuelson_A) ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Jolayemi Samuel. Built with clean code &amp; security in mind.</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
