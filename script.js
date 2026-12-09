@@ -738,9 +738,12 @@ const cmdList = document.getElementById("cmd-list");
 const actions = [
   { label: "Run Live Posture Audit in Shell", meta: "CONSOLE", run: () => { window.scrollTo({ top: 0, behavior: "smooth" }); runConsole("audit"); } },
   { label: "Jump to 01 // Live Code Audit (Break → Fix)", meta: "SECTION", run: () => location.assign("#inspector") },
-  { label: "Jump to 02 // Secure SDLC Control Gates", meta: "SECTION", run: () => location.assign("#sdlc") },
-  { label: "Jump to 03 // Project Dossiers", meta: "SECTION", run: () => location.assign("#projects") },
-  { label: "Jump to 04 // Technical Arsenal", meta: "SECTION", run: () => location.assign("#arsenal") },
+  { label: "Jump to 02 // Client-Side AppSec Lab", meta: "LAB", run: () => location.assign("#lab") },
+  { label: "Jump to 03 // Secure SDLC Control Gates", meta: "SECTION", run: () => location.assign("#sdlc") },
+  { label: "Jump to 04 // Project Dossiers", meta: "SECTION", run: () => location.assign("#projects") },
+  { label: "Jump to 05 // AppSec Playbooks", meta: "NOTES", run: () => location.assign("#playbooks") },
+  { label: "Jump to 06 // Career Journey", meta: "SECTION", run: () => location.assign("#journey") },
+  { label: "Jump to 07 // Technical Arsenal", meta: "SECTION", run: () => location.assign("#arsenal") },
   { label: "Copy Email (sjolayemi@gmail.com)", meta: "ACTION", run: () => navigator.clipboard?.writeText("sjolayemi@gmail.com") },
   { label: "Toggle Light / Dark Theme", meta: "THEME", run: () => toggleTheme() },
   { label: "Open GitHub Profile", meta: "EXTERNAL", run: () => window.open("https://github.com/Jolayemisamuel", "_blank", "noopener") },
@@ -813,4 +816,431 @@ document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el))
 const yearEl = document.getElementById("year");
 if (yearEl) {
   yearEl.textContent = String(new Date().getFullYear());
+}
+
+// ============================================================
+// Live GitHub Telemetry (graceful fallback if rate-limited)
+// ============================================================
+(async function loadGitHubTelemetry() {
+  const reposEl = document.getElementById("gh-repos");
+  const langsEl = document.getElementById("gh-langs");
+  const latestEl = document.getElementById("gh-latest");
+  if (!reposEl || !langsEl || !latestEl) return;
+
+  try {
+    const [userRes, reposRes] = await Promise.all([
+      fetch("https://api.github.com/users/Jolayemisamuel"),
+      fetch("https://api.github.com/users/Jolayemisamuel/repos?sort=pushed&per_page=12")
+    ]);
+
+    if (userRes.ok) {
+      const user = await userRes.json();
+      if (typeof user.public_repos === "number") {
+        reposEl.textContent = `${user.public_repos} Public`;
+      }
+    }
+
+    if (reposRes.ok) {
+      const list = await reposRes.json();
+      if (Array.isArray(list) && list.length > 0) {
+        latestEl.textContent = list[0].name;
+        const counts = {};
+        list.forEach((r) => {
+          if (r.language) counts[r.language] = (counts[r.language] || 0) + 1;
+        });
+        const top = Object.entries(counts)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 3)
+          .map(([lang]) => lang);
+        if (top.length) langsEl.textContent = top.join(" · ");
+      }
+    }
+  } catch {
+    // Keep clean static defaults on network/rate-limit error
+  }
+})();
+
+// ============================================================
+// Interactive Client-Side AppSec Lab
+// ============================================================
+document.querySelectorAll(".lab-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const target = tab.dataset.lab;
+    document.querySelectorAll(".lab-tab").forEach((t) => t.classList.remove("active"));
+    document.querySelectorAll(".lab-panel").forEach((p) => p.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById(`lab-${target}`)?.classList.add("active");
+  });
+});
+
+// --- Lab 1: JWT Security Inspector ---
+const jwtInput = document.getElementById("jwt-input");
+const jwtHeaderEl = document.getElementById("jwt-header");
+const jwtPayloadEl = document.getElementById("jwt-payload");
+const jwtFindingsEl = document.getElementById("jwt-findings");
+const jwtGradeEl = document.getElementById("jwt-grade");
+
+function b64UrlEncode(obj) {
+  return btoa(JSON.stringify(obj)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function b64UrlDecode(str) {
+  const padded = str.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((str.length + 3) % 4);
+  return JSON.parse(atob(padded));
+}
+
+const sampleVulnJwt = `${b64UrlEncode({ alg: "none", typ: "JWT" })}.${b64UrlEncode({
+  sub: "1042",
+  email: "admin@hotel-erp.local",
+  role: "superadmin",
+  password_hash: "$2b$10$leakedHashExample"
+})}.`;
+
+const nowSec = Math.floor(Date.now() / 1000);
+const sampleSafeJwt = `${b64UrlEncode({ alg: "RS256", typ: "JWT", kid: "prod-2026-01" })}.${b64UrlEncode({
+  sub: "usr_9f8a21c0",
+  iss: "https://auth.example.com",
+  aud: "api://bookings",
+  iat: nowSec - 60,
+  exp: nowSec + 900
+})}.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c`;
+
+function inspectJwt(raw) {
+  if (!jwtHeaderEl || !jwtPayloadEl || !jwtFindingsEl || !jwtGradeEl) return;
+  const token = (raw || "").trim();
+  const parts = token.split(".");
+  if (parts.length !== 3) {
+    jwtHeaderEl.textContent = "{}";
+    jwtPayloadEl.textContent = "{}";
+    jwtGradeEl.textContent = "INVALID FORMAT";
+    jwtGradeEl.className = "lab-badge warn";
+    jwtFindingsEl.innerHTML = `<div class="finding-item warn"><strong>Not a 3-segment JWT</strong><span>Expected header.payload.signature format.</span></div>`;
+    return;
+  }
+
+  let header;
+  let payload;
+  try {
+    header = b64UrlDecode(parts[0]);
+    payload = b64UrlDecode(parts[1]);
+  } catch {
+    jwtGradeEl.textContent = "DECODE ERROR";
+    jwtGradeEl.className = "lab-badge bad";
+    jwtFindingsEl.innerHTML = `<div class="finding-item bad"><strong>Malformed Base64URL JSON</strong><span>Header or payload could not be decoded safely.</span></div>`;
+    return;
+  }
+
+  jwtHeaderEl.textContent = JSON.stringify(header, null, 2);
+  jwtPayloadEl.textContent = JSON.stringify(payload, null, 2);
+
+  const findings = [];
+  let severity = "ok";
+
+  const alg = String(header.alg || "").toLowerCase();
+  if (!alg || alg === "none") {
+    severity = "bad";
+    findings.push({ lvl: "bad", title: "Critical: Unsigned token (alg: none)", desc: "Attackers can forge arbitrary claims without a valid signature. Reject alg=none on the server." });
+  } else if (alg.startsWith("hs")) {
+    if (severity === "ok") severity = "warn";
+    findings.push({ lvl: "warn", title: `Symmetric signing (${header.alg})`, desc: "Ensure a high-entropy secret (>=256-bit) or prefer asymmetric RS256/ES256 for distributed services." });
+  } else {
+    findings.push({ lvl: "ok", title: `Asymmetric algorithm (${header.alg})`, desc: "Good choice for verifying tokens across microservices without sharing signing keys." });
+  }
+
+  if (!parts[2]) {
+    severity = "bad";
+    findings.push({ lvl: "bad", title: "Missing signature segment", desc: "Token has no cryptographic signature attached." });
+  }
+
+  if (!payload.exp) {
+    severity = "bad";
+    findings.push({ lvl: "bad", title: "Missing expiration claim (exp)", desc: "Non-expiring tokens remain valid forever if leaked. Enforce short-lived access tokens (e.g., 15m)." });
+  } else {
+    const now = Math.floor(Date.now() / 1000);
+    if (payload.exp < now) {
+      if (severity === "ok") severity = "warn";
+      findings.push({ lvl: "warn", title: "Token is expired", desc: "Server should reject this token immediately on signature & claim validation." });
+    } else if (payload.iat && payload.exp - payload.iat > 86400) {
+      if (severity === "ok") severity = "warn";
+      findings.push({ lvl: "warn", title: "Long token lifetime (>24h)", desc: "Shorten access token TTL and use rotating refresh tokens." });
+    } else {
+      findings.push({ lvl: "ok", title: "Short-lived expiration (exp) present", desc: "Token lifetime is bounded, limiting replay window." });
+    }
+  }
+
+  const sensitiveKeys = Object.keys(payload).filter((k) => /pass|secret|ssn|card|token|key/i.test(k));
+  if (sensitiveKeys.length) {
+    severity = "bad";
+    findings.push({ lvl: "bad", title: `Sensitive claim exposed: ${sensitiveKeys.join(", ")}`, desc: "JWT payloads are Base64URL-encoded, not encrypted. Never place secrets or hashes inside claims." });
+  }
+
+  if (!payload.iss || !payload.aud) {
+    if (severity === "ok") severity = "warn";
+    findings.push({ lvl: "warn", title: "Missing iss or aud claim", desc: "Validate issuer (iss) and audience (aud) to prevent cross-service token confusion." });
+  }
+
+  jwtGradeEl.textContent = severity === "bad" ? "HIGH RISK" : severity === "warn" ? "NEEDS HARDENING" : "HARDENED";
+  jwtGradeEl.className = `lab-badge ${severity}`;
+  jwtFindingsEl.innerHTML = findings
+    .map((f) => `<div class="finding-item ${f.lvl}"><strong>${f.title}</strong><span>${f.desc}</span></div>`)
+    .join("");
+}
+
+jwtInput?.addEventListener("input", () => inspectJwt(jwtInput.value));
+document.getElementById("jwt-sample-vuln")?.addEventListener("click", () => {
+  jwtInput.value = sampleVulnJwt;
+  inspectJwt(sampleVulnJwt);
+});
+document.getElementById("jwt-sample-safe")?.addEventListener("click", () => {
+  jwtInput.value = sampleSafeJwt;
+  inspectJwt(sampleSafeJwt);
+});
+
+if (jwtInput) {
+  jwtInput.value = sampleVulnJwt;
+  inspectJwt(sampleVulnJwt);
+}
+
+// --- Lab 2: HTTP Security Header Hardening Generator ---
+const headerDefs = {
+  csp: ["Content-Security-Policy", "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'"],
+  hsts: ["Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload"],
+  nosniff: ["X-Content-Type-Options", "nosniff"],
+  frame: ["X-Frame-Options", "DENY"],
+  referrer: ["Referrer-Policy", "strict-origin-when-cross-origin"],
+  permissions: ["Permissions-Policy", "camera=(), microphone=(), geolocation=()"]
+};
+
+let hdrTarget = "aspnet";
+const hdrOut = document.getElementById("hdr-output");
+const hdrGrade = document.getElementById("hdr-grade");
+
+function renderHeaders() {
+  if (!hdrOut || !hdrGrade) return;
+  const active = Array.from(document.querySelectorAll("#hdr-toggles input:checked")).map((i) => i.dataset.hdr);
+  const count = active.length;
+  const grade = count === 6 ? "A+" : count === 5 ? "A" : count >= 3 ? "B" : count >= 1 ? "C" : "F";
+  hdrGrade.textContent = `GRADE: ${grade}`;
+  hdrGrade.className = `lab-badge ${count >= 5 ? "ok" : count >= 3 ? "warn" : "bad"}`;
+
+  if (count === 0) {
+    hdrOut.textContent = "// Select at least one security header to generate config.";
+    return;
+  }
+
+  if (hdrTarget === "aspnet") {
+    const lines = active.map((k) => `    ctx.Response.Headers["${headerDefs[k][0]}"] = "${headerDefs[k][1]}";`).join("\n");
+    hdrOut.textContent = `// Program.cs — ASP.NET Core Security Headers Middleware\napp.Use(async (ctx, next) =>\n{\n${lines}\n    await next();\n});`;
+  } else if (hdrTarget === "express") {
+    const lines = active.map((k) => `  res.setHeader("${headerDefs[k][0]}", "${headerDefs[k][1]}");`).join("\n");
+    hdrOut.textContent = `// middleware/securityHeaders.js — Node.js / Express\nexport function securityHeaders(req, res, next) {\n${lines}\n  next();\n}`;
+  } else {
+    const lines = active.map((k) => `add_header ${headerDefs[k][0]} "${headerDefs[k][1]}" always;`).join("\n");
+    hdrOut.textContent = `# nginx.conf — Server Block Security Headers\n${lines}`;
+  }
+}
+
+document.querySelectorAll("#hdr-toggles input").forEach((el) => el.addEventListener("change", renderHeaders));
+document.querySelectorAll("#hdr-targets button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    hdrTarget = btn.dataset.target;
+    document.querySelectorAll("#hdr-targets button").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderHeaders();
+  });
+});
+
+document.getElementById("hdr-copy")?.addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  try {
+    await navigator.clipboard.writeText(hdrOut.textContent);
+    btn.textContent = "Copied!";
+    setTimeout(() => { btn.textContent = "Copy Config"; }, 1500);
+  } catch { /* noop */ }
+});
+
+renderHeaders();
+
+// --- Lab 3: Secret Leak & Shannon Entropy Scanner ---
+const secInput = document.getElementById("sec-input");
+const secFindingsEl = document.getElementById("sec-findings");
+const secStatusEl = document.getElementById("sec-status");
+const secEntropyVal = document.getElementById("sec-entropy-val");
+const secEntropyFill = document.getElementById("sec-entropy-fill");
+
+const secretRules = [
+  { name: "AWS Access Key ID", regex: /\bAKIA[0-9A-Z]{16}\b/g, lvl: "bad" },
+  { name: "GitHub Personal Access Token", regex: /\b(?:ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,})\b/g, lvl: "bad" },
+  { name: "API Secret Key (sk-...)", regex: /\bsk-[A-Za-z0-9_-]{20,}\b/g, lvl: "bad" },
+  { name: "Private Key Block (PEM)", regex: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g, lvl: "bad" },
+  { name: "Hardcoded Bearer / JWT", regex: /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]*/g, lvl: "warn" },
+  { name: "Hardcoded Password Assignment", regex: /(?:password|passwd|db_pass)\s*[:=]\s*["']?[^\s"']{6,}/gi, lvl: "warn" }
+];
+
+function shannonEntropy(str) {
+  if (!str) return 0;
+  const freq = {};
+  for (const ch of str) freq[ch] = (freq[ch] || 0) + 1;
+  let e = 0;
+  for (const count of Object.values(freq)) {
+    const p = count / str.length;
+    e -= p * Math.log2(p);
+  }
+  return e;
+}
+
+const sampleLeakSnippet = `# Example .env with accidental secrets (dummy values)
+APP_ENV=production
+AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+GITHUB_TOKEN=ghp_1234567890abcdef1234567890abcdef1234
+DB_PASSWORD="SuperSecretProdPassword2026!"`;
+
+const sampleCleanSnippet = `# Hardened .env.example — values injected via Vault / GitHub Secrets
+APP_ENV=production
+AWS_REGION=eu-west-1
+DATABASE_HOST=db.internal.local
+LOG_LEVEL=info`;
+
+function scanSecrets(text) {
+  if (!secFindingsEl || !secStatusEl || !secEntropyVal || !secEntropyFill) return;
+  const tokens = (text || "").split(/[\s"'=:,;]+/).filter((t) => t.length >= 12);
+  let peak = 0;
+  tokens.forEach((t) => { peak = Math.max(peak, shannonEntropy(t)); });
+
+  secEntropyVal.textContent = `${peak.toFixed(2)} bits/char`;
+  const pct = Math.min(100, (peak / 5.5) * 100);
+  secEntropyFill.style.width = `${pct}%`;
+  secEntropyFill.style.backgroundColor = peak > 4.2 ? "var(--danger)" : peak > 3.5 ? "var(--warn)" : "var(--accent)";
+
+  const hits = [];
+  secretRules.forEach((rule) => {
+    const matches = text.match(rule.regex);
+    if (matches && matches.length) {
+      hits.push({
+        lvl: rule.lvl,
+        title: `${rule.name} (${matches.length} match${matches.length > 1 ? "es" : ""})`,
+        desc: "Remove from source control, rotate immediately, and inject via a secrets manager or CI/CD encrypted secrets."
+      });
+    }
+  });
+
+  if (hits.length === 0 && peak > 4.3) {
+    hits.push({
+      lvl: "warn",
+      title: "High-entropy string detected",
+      desc: "A token exceeds 4.3 bits/char entropy — verify it is not an unmasked API key or signing secret."
+    });
+  }
+
+  if (hits.length === 0) {
+    secStatusEl.textContent = "CLEAN";
+    secStatusEl.className = "lab-badge ok";
+    secFindingsEl.innerHTML = `<div class="finding-item"><strong>No hardcoded secrets detected</strong><span>Zero known credential signatures or suspicious high-entropy tokens found.</span></div>`;
+  } else {
+    const hasBad = hits.some((h) => h.lvl === "bad");
+    secStatusEl.textContent = hasBad ? `${hits.length} LEAK(S) FOUND` : "REVIEW NEEDED";
+    secStatusEl.className = `lab-badge ${hasBad ? "bad" : "warn"}`;
+    secFindingsEl.innerHTML = hits
+      .map((h) => `<div class="finding-item ${h.lvl}"><strong>${h.title}</strong><span>${h.desc}</span></div>`)
+      .join("");
+  }
+}
+
+secInput?.addEventListener("input", () => scanSecrets(secInput.value));
+document.getElementById("sec-sample-leak")?.addEventListener("click", () => {
+  secInput.value = sampleLeakSnippet;
+  scanSecrets(sampleLeakSnippet);
+});
+document.getElementById("sec-sample-clean")?.addEventListener("click", () => {
+  secInput.value = sampleCleanSnippet;
+  scanSecrets(sampleCleanSnippet);
+});
+
+if (secInput) {
+  secInput.value = sampleLeakSnippet;
+  scanSecrets(sampleLeakSnippet);
+}
+
+// ============================================================
+// AppSec Playbooks & Field Notes (opens in slide-over drawer)
+// ============================================================
+const playbooks = [
+  {
+    id: "PLAYBOOK-01 // AUTHZ",
+    time: "4 MIN READ",
+    title: "Eliminating IDOR in ASP.NET & Node.js APIs",
+    summary: "Why authentication is never authorization — and how binding database queries to verified subject claims eliminates broken object-level access control.",
+    highlights: [
+      "Never trust client-supplied userId or tenantId in request bodies or query strings",
+      "Push ownership predicates directly into ORM/SQL queries (.Where(r => r.Id == id && r.OwnerId == sub))",
+      "Prefer non-enumerable UUIDs/GUIDs and return 404 on unauthorized lookups to avoid existence oracle leaks",
+      "Add automated negative-case integration tests verifying User A cannot read or mutate User B's records"
+    ],
+    security: "Broken Access Control remains #1 on OWASP Top 10 because scanners rarely catch business-logic ownership bugs — enforce it structurally in code and PR reviews.",
+    tags: ["OWASP A01", "C# / .NET", "Node.js", "AuthZ"],
+    url: "https://github.com/Jolayemisamuel"
+  },
+  {
+    id: "PLAYBOOK-02 // DEVSECOPS",
+    time: "5 MIN READ",
+    title: "High-Signal Semgrep & Trivy Gates in GitHub Actions",
+    summary: "How to introduce automated SAST, SCA, and container scanning without drowning developers in false positives or broken builds.",
+    highlights: [
+      "Lock down workflow permissions to contents: read by default and pin third-party actions to full commit SHAs",
+      "Start Semgrep in diff-aware PR mode on high-confidence security rules before expanding coverage",
+      "Fail builds only on actionable HIGH/CRITICAL reachable CVEs with known fixes in Trivy",
+      "Pair every blocking check with a one-line remediation hint so engineers can fix it in minutes"
+    ],
+    security: "Developer trust is the scarcest resource in AppSec. Noisy pipelines get bypassed; high-signal pipelines become habits.",
+    tags: ["GitHub Actions", "Semgrep", "Trivy", "CI/CD"],
+    url: "https://github.com/Jolayemisamuel"
+  },
+  {
+    id: "PLAYBOOK-03 // AI APPSEC",
+    time: "4 MIN READ",
+    title: "Evaluating AI Autonomous Pentesting in Real SDLCs",
+    summary: "Practical lessons from testing agentic security tooling like ARTEX and MCP codebase intelligence alongside traditional manual testing.",
+    highlights: [
+      "Require evidence-backed proof (HTTP trace, reproducible payload) before escalating any AI-generated finding",
+      "Use AI agents for broad surface mapping and repetitive parameter fuzzing, freeing humans for complex auth & business-logic chains",
+      "Run self-hosted or isolated model endpoints when auditing proprietary codebases to avoid data leakage",
+      "Pair codebase intelligence (MCP) with threat models to focus offensive testing on high-impact endpoints"
+    ],
+    security: "AI doesn't replace AppSec judgment — it multiplies coverage when paired with strict validation and developer context.",
+    tags: ["AI Security", "ARTEX", "MCP", "Pentesting"],
+    url: "https://github.com/Jolayemisamuel/ARTEX"
+  }
+];
+
+const playbooksGrid = document.getElementById("playbooks-grid");
+if (playbooksGrid) {
+  playbooks.forEach((pb) => {
+    const card = document.createElement("article");
+    card.className = "playbook-card spotlight";
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `Read ${pb.title}`);
+    card.innerHTML = `
+      <div class="pb-meta">
+        <span>${pb.id}</span>
+        <span class="pb-time">${pb.time}</span>
+      </div>
+      <h3>${pb.title}</h3>
+      <p>${pb.summary}</p>
+      <span class="pb-read">Read Playbook →</span>
+    `;
+    card.addEventListener("click", () => openDrawer(pb));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openDrawer(pb);
+      }
+    });
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+    playbooksGrid.appendChild(card);
+  });
 }

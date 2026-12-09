@@ -40,9 +40,10 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#inspector" data-section="inspector">Code Audit</a>
-        <a href="#sdlc" data-section="sdlc">SDLC</a>
+        <a href="#lab" data-section="lab">AppSec Lab</a>
         <a href="#projects" data-section="projects">Dossiers</a>
-        <a href="#arsenal" data-section="arsenal">Arsenal</a>
+        <a href="#playbooks" data-section="playbooks">Playbooks</a>
+        <a href="#journey" data-section="journey">Journey</a>
         <a href="#contact" data-section="contact">Contact</a>
       </nav>
 
@@ -71,9 +72,12 @@
 
     <div class="container hero-layout">
       <div class="hero-left">
-        <div class="hero-eyebrow">
-          <span class="pulse-dot"></span>
-          <span>APPLICATION SECURITY ENGINEER · DEVSECOPS · NIGERIA</span>
+        <div class="operator-pill">
+          <img class="operator-avatar" src="https://github.com/Jolayemisamuel.png" alt="Jolayemi Samuel" width="32" height="32" loading="eager" />
+          <div class="operator-meta">
+            <span class="operator-name">Jolayemi Samuel <span class="operator-handle">@Jolayemisamuel</span></span>
+            <span class="operator-role"><span class="pulse-dot"></span>APPLICATION SECURITY ENGINEER · DEVSECOPS · NIGERIA</span>
+          </div>
         </div>
 
         <h1 class="hero-title">
@@ -151,6 +155,22 @@
           <a href="https://www.linkedin.com/in/jolayemi-samuel-adewunmi-b06bb3125/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a href="https://twitter.com/Samuelson_A" target="_blank" rel="noopener noreferrer">X (@Samuelson_A) ↗</a>
         </div>
+
+        <!-- Live GitHub Telemetry Bar -->
+        <div class="gh-telemetry" id="gh-telemetry" aria-label="Live GitHub telemetry">
+          <div class="gh-metric">
+            <span class="gh-k">PUBLIC REPOS</span>
+            <span class="gh-v" id="gh-repos">40+</span>
+          </div>
+          <div class="gh-metric">
+            <span class="gh-k">PRIMARY STACK</span>
+            <span class="gh-v" id="gh-langs">C# · JS · Python</span>
+          </div>
+          <div class="gh-metric">
+            <span class="gh-k">LATEST PUSH</span>
+            <span class="gh-v em" id="gh-latest">Jolayemisamuel</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -208,11 +228,124 @@
       </div>
     </section>
 
-    <!-- Section 02: Interactive Secure SDLC Control Gates -->
+    <!-- Section 02: Interactive Client-Side AppSec Lab -->
+    <section id="lab" class="section reveal">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">02 // CLIENT-SIDE APPSEC LAB</span>
+          <h2>Interactive Security Utilities</h2>
+        </div>
+        <p class="sec-sub">100% browser-side tools built to demonstrate practical AppSec engineering — zero data ever leaves your device.</p>
+      </div>
+
+      <div class="lab-shell">
+        <div class="lab-tabs" role="tablist" aria-label="AppSec lab utilities">
+          <button class="lab-tab active" data-lab="jwt" type="button" role="tab">JWT Security Inspector</button>
+          <button class="lab-tab" data-lab="headers" type="button" role="tab">Header Hardening Generator</button>
+          <button class="lab-tab" data-lab="secrets" type="button" role="tab">Secret &amp; Entropy Scanner</button>
+        </div>
+
+        <!-- Tool 1: JWT Inspector -->
+        <div class="lab-panel active" id="lab-jwt">
+          <div class="lab-grid">
+            <div class="lab-col">
+              <div class="lab-col-head">
+                <span class="lab-k">PASTE JWT TOKEN</span>
+                <div class="lab-mini-btns">
+                  <button type="button" id="jwt-sample-vuln">Load Vulnerable</button>
+                  <button type="button" id="jwt-sample-safe">Load Hardened</button>
+                </div>
+              </div>
+              <textarea id="jwt-input" class="lab-textarea" rows="6" spellcheck="false" placeholder="eyJhbGciOi..."></textarea>
+              <div class="jwt-decoded-grid">
+                <div>
+                  <span class="lab-k">DECODED HEADER</span>
+                  <pre class="lab-pre" id="jwt-header">{}</pre>
+                </div>
+                <div>
+                  <span class="lab-k">DECODED PAYLOAD</span>
+                  <pre class="lab-pre" id="jwt-payload">{}</pre>
+                </div>
+              </div>
+            </div>
+            <div class="lab-col">
+              <div class="lab-col-head">
+                <span class="lab-k">AUTOMATED SECURITY FINDINGS</span>
+                <span class="lab-badge" id="jwt-grade">ANALYZING</span>
+              </div>
+              <div class="findings-list" id="jwt-findings"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 2: Security Header Hardening Generator -->
+        <div class="lab-panel" id="lab-headers">
+          <div class="lab-grid">
+            <div class="lab-col">
+              <div class="lab-col-head">
+                <span class="lab-k">TOGGLE SECURITY HEADERS</span>
+                <span class="lab-badge ok" id="hdr-grade">GRADE: A+</span>
+              </div>
+              <div class="hdr-toggles" id="hdr-toggles">
+                <label class="hdr-check"><input type="checkbox" data-hdr="csp" checked /><span><strong>Content-Security-Policy</strong><small>Mitigates XSS &amp; unauthorized script injection</small></span></label>
+                <label class="hdr-check"><input type="checkbox" data-hdr="hsts" checked /><span><strong>Strict-Transport-Security</strong><small>Enforces HTTPS with preload protection</small></span></label>
+                <label class="hdr-check"><input type="checkbox" data-hdr="nosniff" checked /><span><strong>X-Content-Type-Options</strong><small>Prevents MIME-type confusion attacks</small></span></label>
+                <label class="hdr-check"><input type="checkbox" data-hdr="frame" checked /><span><strong>X-Frame-Options</strong><small>Blocks clickjacking via embedded iframes</small></span></label>
+                <label class="hdr-check"><input type="checkbox" data-hdr="referrer" checked /><span><strong>Referrer-Policy</strong><small>Prevents leaking sensitive URLs cross-origin</small></span></label>
+                <label class="hdr-check"><input type="checkbox" data-hdr="permissions" checked /><span><strong>Permissions-Policy</strong><small>Restricts camera, mic &amp; geolocation APIs</small></span></label>
+              </div>
+            </div>
+            <div class="lab-col">
+              <div class="lab-col-head">
+                <div class="lab-mini-btns" id="hdr-targets">
+                  <button type="button" class="active" data-target="aspnet">ASP.NET Core</button>
+                  <button type="button" data-target="express">Node / Express</button>
+                  <button type="button" data-target="nginx">NGINX</button>
+                </div>
+                <button type="button" class="copy-mini" id="hdr-copy">Copy Config</button>
+              </div>
+              <pre class="lab-pre lab-code-out" id="hdr-output"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool 3: Secret Leak & Entropy Scanner -->
+        <div class="lab-panel" id="lab-secrets">
+          <div class="lab-grid">
+            <div class="lab-col">
+              <div class="lab-col-head">
+                <span class="lab-k">PASTE ENV / CODE SNIPPET TO SCAN</span>
+                <div class="lab-mini-btns">
+                  <button type="button" id="sec-sample-leak">Load Sample Leak</button>
+                  <button type="button" id="sec-sample-clean">Load Clean Config</button>
+                </div>
+              </div>
+              <textarea id="sec-input" class="lab-textarea" rows="9" spellcheck="false" placeholder="Paste .env or config snippet to inspect locally..."></textarea>
+            </div>
+            <div class="lab-col">
+              <div class="lab-col-head">
+                <span class="lab-k">DETECTION REPORT</span>
+                <span class="lab-badge" id="sec-status">READY</span>
+              </div>
+              <div class="entropy-bar-wrap">
+                <div class="entropy-meta">
+                  <span>Peak Token Entropy</span>
+                  <strong id="sec-entropy-val">0.00 bits/char</strong>
+                </div>
+                <div class="entropy-track"><div class="entropy-fill" id="sec-entropy-fill"></div></div>
+              </div>
+              <div class="findings-list" id="sec-findings"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Interactive Secure SDLC Control Gates -->
     <section id="sdlc" class="section reveal">
       <div class="sec-head">
         <div>
-          <span class="eyebrow">02 // SECURE SDLC</span>
+          <span class="eyebrow">03 // SECURE SDLC</span>
           <h2>Defense-in-Depth Control Gates</h2>
         </div>
         <p class="sec-sub">Security built into every phase of delivery — tuned for high signal and developer velocity.</p>
@@ -261,11 +394,11 @@
       </div>
     </section>
 
-    <!-- Section 03: Project Dossiers + Slide-Over Drawer -->
+    <!-- Section 04: Project Dossiers + Slide-Over Drawer -->
     <section id="projects" class="section reveal">
       <div class="sec-head row-between">
         <div>
-          <span class="eyebrow">03 // CASE FILES &amp; SECURITY RADAR</span>
+          <span class="eyebrow">04 // CASE FILES &amp; SECURITY RADAR</span>
           <h2>Selected Projects</h2>
         </div>
 
@@ -280,11 +413,86 @@
       <div class="dossier-grid" id="dossier-grid"></div>
     </section>
 
-    <!-- Section 04: Technical Arsenal -->
+    <!-- Section 05: AppSec Playbooks & Field Notes -->
+    <section id="playbooks" class="section reveal">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">05 // APPSEC PLAYBOOKS</span>
+          <h2>Field Notes &amp; Engineering Guides</h2>
+        </div>
+        <p class="sec-sub">Practical security guides written for developers — click any note to read in the slide-over viewer.</p>
+      </div>
+
+      <div class="playbooks-grid" id="playbooks-grid"></div>
+    </section>
+
+    <!-- Section 06: Career Progression & Security Focus -->
+    <section id="journey" class="section reveal">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">06 // PROGRESSION &amp; STANDARDS</span>
+          <h2>From Full-Stack Builder to AppSec Engineer</h2>
+        </div>
+      </div>
+
+      <div class="journey-layout">
+        <div class="timeline">
+          <div class="tl-item active">
+            <span class="tl-dot"></span>
+            <div class="tl-card spotlight">
+              <div class="tl-top">
+                <span class="tl-phase">CURRENT FOCUS</span>
+                <span class="tl-tag">AppSec &amp; DevSecOps</span>
+              </div>
+              <h3>Application Security Engineer</h3>
+              <p>Securing web applications, APIs, and enterprise platforms across the SDLC — threat modeling, hands-on code reviews, CI/CD SAST/DAST/SCA automation, vulnerability triage, and exploring AI-assisted pentesting.</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-card spotlight">
+              <div class="tl-top">
+                <span class="tl-phase">INFRASTRUCTURE &amp; DELIVERY</span>
+                <span class="tl-tag">DevOps Evangelist</span>
+              </div>
+              <h3>DevOps &amp; Pipeline Engineering</h3>
+              <p>Championing automated build/release workflows, containerization with Docker, Linux server hardening, and repeatable CI/CD practices that bridge development and operations.</p>
+            </div>
+          </div>
+
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-card spotlight">
+              <div class="tl-top">
+                <span class="tl-phase">ENGINEERING FOUNDATION</span>
+                <span class="tl-tag">C#/.NET · Node.js · PHP</span>
+              </div>
+              <h3>Full-Stack &amp; Enterprise Software Developer</h3>
+              <p>Built production-oriented hospitality ERPs, tenancy management systems, RESTful APIs, and cloud office applications — grounding every security recommendation in real engineering trade-offs.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="standards-card spotlight">
+          <span class="eyebrow">STANDARDS &amp; FRAMEWORKS</span>
+          <h3>Security Benchmarks I Align With</h3>
+          <p class="standards-sub">Practical frameworks that guide threat modeling, code reviews, and pipeline gates.</p>
+          <ul class="standards-list">
+            <li><strong>OWASP Top 10 &amp; ASVS</strong> — Web &amp; API verification baseline</li>
+            <li><strong>STRIDE Threat Modeling</strong> — Early architecture risk mapping</li>
+            <li><strong>OWASP CI/CD Security Top 10</strong> — Pipeline &amp; supply-chain hardening</li>
+            <li><strong>Least Privilege &amp; Zero-Trust</strong> — Scoped authZ, tokens &amp; containers</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 07: Technical Arsenal -->
     <section id="arsenal" class="section reveal">
       <div class="sec-head">
         <div>
-          <span class="eyebrow">04 // TECHNICAL ARSENAL</span>
+          <span class="eyebrow">07 // TECHNICAL ARSENAL</span>
           <h2>AppSec, DevSecOps &amp; Engineering Stack</h2>
         </div>
       </div>
@@ -325,11 +533,11 @@
       </div>
     </section>
 
-    <!-- Section 05: Contact -->
+    <!-- Section 08: Contact -->
     <section id="contact" class="section reveal">
       <div class="contact-panel spotlight">
         <div class="contact-copy">
-          <span class="eyebrow">05 // OPEN CHANNEL</span>
+          <span class="eyebrow">08 // OPEN CHANNEL</span>
           <h2>Let's harden what you're building.</h2>
           <p>
             Available for Application Security Engineer roles, DevSecOps pipeline architecture, code security reviews, and open-source collaboration.
