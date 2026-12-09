@@ -1,57 +1,25 @@
-// Theme toggle with localStorage persistence
+// Theme toggle
 const root = document.documentElement;
-const themeToggle = document.getElementById("theme-toggle");
-const savedTheme = localStorage.getItem("theme");
+const themeBtn = document.getElementById("theme-toggle");
+const themeLabel = themeBtn?.querySelector(".theme-label");
 
-if (savedTheme === "light" || savedTheme === "dark") {
-  root.setAttribute("data-theme", savedTheme);
+function syncThemeLabel() {
+  if (!themeLabel) return;
+  themeLabel.textContent = root.dataset.theme === "dark" ? "Light" : "Dark";
 }
 
-themeToggle?.addEventListener("click", () => {
-  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  root.setAttribute("data-theme", next);
+syncThemeLabel();
+
+themeBtn?.addEventListener("click", () => {
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
   localStorage.setItem("theme", next);
+  syncThemeLabel();
 });
 
-// Subtle rotating terminal commands
-const commands = [
-  "semgrep --config=p/owasp-top-ten .",
-  "trivy image --severity HIGH,CRITICAL app:latest",
-  "gh workflow run devsecops-checks.yml",
-  "threat-model --review api-gateway"
-];
-const typedEl = document.getElementById("typed-command");
-let cmdIndex = 0;
-let charIndex = 0;
-let deleting = false;
-
-function tickTerminal() {
-  if (!typedEl) return;
-  const current = commands[cmdIndex];
-
-  if (!deleting) {
-    charIndex++;
-    typedEl.textContent = current.slice(0, charIndex);
-    if (charIndex === current.length) {
-      deleting = true;
-      setTimeout(tickTerminal, 2000);
-      return;
-    }
-  } else {
-    charIndex--;
-    typedEl.textContent = current.slice(0, charIndex);
-    if (charIndex === 0) {
-      deleting = false;
-      cmdIndex = (cmdIndex + 1) % commands.length;
-    }
-  }
-  setTimeout(tickTerminal, deleting ? 28 : 55);
-}
-tickTerminal();
-
-// Project category filtering
-const filterButtons = document.querySelectorAll(".filter-btn");
-const projectCards = document.querySelectorAll(".project-card");
+// Project filtering
+const filterButtons = document.querySelectorAll(".filter");
+const projectRows = document.querySelectorAll(".project-row");
 
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -59,43 +27,27 @@ filterButtons.forEach((btn) => {
     filterButtons.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
 
-    projectCards.forEach((card) => {
-      const match = filter === "all" || card.dataset.category === filter;
-      card.classList.toggle("hidden", !match);
+    projectRows.forEach((row) => {
+      const match = filter === "all" || row.dataset.category === filter;
+      row.classList.toggle("hidden", !match);
     });
   });
 });
 
-// Copy email button
+// Copy email
 const copyBtn = document.getElementById("copy-email");
 copyBtn?.addEventListener("click", async () => {
   const email = copyBtn.dataset.email || "sjolayemi@gmail.com";
   try {
     await navigator.clipboard.writeText(email);
-    const original = copyBtn.textContent;
-    copyBtn.textContent = "Copied!";
+    copyBtn.textContent = "Copied";
     setTimeout(() => {
-      copyBtn.textContent = original;
-    }, 1800);
+      copyBtn.textContent = "Copy";
+    }, 1600);
   } catch {
     window.location.href = `mailto:${email}`;
   }
 });
-
-// Scroll reveal
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
-
-document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
 // Footer year
 const yearEl = document.getElementById("year");
